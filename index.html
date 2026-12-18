@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کدستان | آموزش برنامه‌نویسی صفر تا صد</title>
+<style>:root{
+  --bg:#0A0B10;
+  --panel:#14151F;
+  --panel-2:#1B1D2A;
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.16);
+  --text:#ECEEF5;
+  --muted:#8890A6;
+  --accent:#6D5DFC;
+  --accent-soft:rgba(109,93,252,.14);
+  --teal:#35E0C4;
+  --teal-soft:rgba(53,224,196,.14);
+  --red:#FF6B7A;
+  --red-soft:rgba(255,107,122,.14);
+  --amber:#FFB454;
+  --soft:#C7CADC;--accent-text:#B4A9FF;--code-bg:#08090D;--header-bg:rgba(10,11,16,.75);
+  --radius:16px;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(109,93,252,.16), transparent 60%),
+    radial-gradient(700px 400px at -10% 20%, rgba(53,224,196,.08), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  line-height:1.85;
+  min-height:100vh;
+}
+a{color:var(--accent);text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--accent);color:#fff;}
+
+header{
+  background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:16px 20px;position:sticky;top:0;z-index:20;
+}
+.header-row{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:16px;}
+.logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;cursor:pointer;flex:0 0 auto;letter-spacing:-.3px;}
+.logo .dot{color:var(--accent);}
+.overall{flex:1;display:flex;align-items:center;gap:10px;}
+.overall .bar{flex:1;height:6px;border-radius:6px;background:var(--panel-2);overflow:hidden;}
+.overall .bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));border-radius:6px;transition:width .4s;}
+.overall .pct{font-size:12.5px;color:var(--muted);font-family:var(--mono);white-space:nowrap;}
+
+.container{max-width:1000px;margin:0 auto;padding:22px 20px 60px;}
+
+/* topic + level nav */
+.pill-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;}
+.pill-row::-webkit-scrollbar{height:5px;}
+.pill-row::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px;}
+.pill{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:30px;
+  background:var(--panel);border:1px solid var(--border);color:var(--text);font-size:13.5px;font-weight:600;
+  white-space:nowrap;transition:border-color .15s, background .15s;
+}
+.pill:hover{border-color:var(--accent);}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.pill.locked{opacity:.45;cursor:not-allowed;}
+.pill .badge{font-size:10.5px;font-family:var(--mono);opacity:.75;}
+
+/* home */
+.hero{padding:56px 0 20px;}
+.hero h1{font-size:40px;font-weight:800;margin:0 0 16px;letter-spacing:-1px;line-height:1.25;}
+.hero h1 span{color:var(--accent);}
+.hero-num{
+  font-size:1.7em;font-weight:900;letter-spacing:-2px;
+  background:linear-gradient(135deg,var(--accent),var(--teal));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  display:inline-block;animation:heroPop .5s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes heroPop{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+.hero p{color:var(--muted);font-size:15.5px;max-width:580px;margin:0 0 28px;}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+.home-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:right;
+  transition:border-color .15s, transform .15s;position:relative;overflow:hidden;
+}
+.home-card::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--border-strong),transparent);}
+.home-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.home-card .icon{font-size:24px;display:block;margin-bottom:8px;}
+.home-card .name{font-weight:700;font-size:15px;margin-bottom:4px;}
+.home-card .desc{color:var(--muted);font-size:12.5px;margin-bottom:10px;}
+.home-card .bar{height:5px;border-radius:4px;background:var(--panel-2);overflow:hidden;}
+.home-card .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--teal));}
+
+/* lesson card */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
+.crumbs{color:var(--muted);font-size:13px;margin-bottom:16px;}
+.crumbs b{color:var(--text);}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.tag{font-size:12px;background:var(--accent-soft);color:var(--accent-text);padding:4px 12px;border-radius:20px;font-weight:600;}
+.done-tag{font-size:12px;background:var(--teal-soft);color:var(--teal);padding:4px 12px;border-radius:20px;font-weight:600;}
+.lesson-title{font-size:24px;font-weight:800;margin:0 0 14px;letter-spacing:-.4px;}
+.lesson-body{font-size:15px;color:var(--soft);}
+.lesson-body p{margin:0 0 13px;}
+.lesson-body ul{margin:0 0 13px;padding-right:20px;}
+.lesson-body li{margin-bottom:5px;}
+.lesson-body b{color:var(--text);}
+.lesson-body code.inline{background:var(--accent-soft);color:var(--accent-text);padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:.87em;}
+
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;margin:16px 0;overflow:hidden;}
+.code-block .cb-head{padding:8px 14px;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--border);font-family:var(--mono);}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto;direction:ltr;text-align:left;}
+.code-block code{font-family:var(--mono);font-size:12.8px;color:var(--soft);white-space:pre;line-height:1.7;}
+
+.exercise{background:var(--accent-soft);border:1px solid rgba(109,93,252,.25);border-radius:12px;padding:16px 18px;margin:20px 0;}
+.exercise .et{font-weight:700;font-size:13.5px;margin-bottom:5px;color:var(--accent-text);}
+.exercise p{margin:0;font-size:14px;color:var(--soft);}
+
+.btn{border:none;border-radius:10px;padding:10px 20px;font-weight:700;font-size:13.8px;transition:filter .15s, transform .1s;}
+.btn:active{transform:scale(.97);}
+.btn-p{background:linear-gradient(135deg,var(--accent),#8B7CFF);color:#fff;}
+.btn-p:hover{filter:brightness(1.1);}
+.btn-g{background:var(--panel-2);color:var(--text);border:1px solid var(--border);}
+.btn-g:hover{border-color:var(--accent);}
+.btn-o{background:linear-gradient(135deg,var(--teal),#5EEAD4);color:#052E28;}
+.btn-o:hover{filter:brightness(1.08);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;}
+
+/* playground */
+.pg{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:18px;}
+.pg-tabs{display:flex;background:var(--panel-2);border-bottom:1px solid var(--border);}
+.pg-tab{padding:9px 16px;font-size:12.5px;font-family:var(--mono);color:var(--muted);background:none;border:none;}
+.pg-tab.active{color:var(--teal);background:var(--code-bg);font-weight:700;}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:760px){.pg-grid{grid-template-columns:1fr;}}
+.pg-editor textarea{
+  width:100%;min-height:230px;border:none;background:var(--code-bg);color:var(--soft);resize:vertical;
+  font-family:var(--mono);font-size:12.8px;padding:14px;direction:ltr;text-align:left;line-height:1.7;
+}
+.pg-editor textarea:focus{outline:none;}
+.pg-prev{border-right:none;}
+.pg-prev iframe{width:100%;height:100%;min-height:230px;border:none;display:block;background:#fff;}
+@media(max-width:760px){.pg-prev{border-top:1px solid var(--border);}}
+.pg-out{background:var(--code-bg);color:var(--soft);font-family:var(--mono);font-size:12.8px;padding:14px;white-space:pre-wrap;min-height:120px;direction:ltr;text-align:left;}
+.pg-out.err{color:var(--red);}
+.pg-controls{padding:10px 14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--panel);}
+.pg-status{margin-right:auto;font-size:11.5px;color:var(--muted);font-family:var(--mono);}
+
+/* quiz */
+.qbar{display:flex;gap:6px;margin-bottom:20px;}
+.qbar span{flex:1;height:5px;border-radius:3px;background:var(--panel-2);}
+.qbar span.done{background:var(--accent);}
+.qbar span.cur{background:var(--amber);}
+.qnum{color:var(--muted);font-size:12.5px;font-family:var(--mono);margin-bottom:8px;}
+.qtext{font-size:17px;font-weight:700;margin-bottom:18px;}
+.qopts{display:flex;flex-direction:column;gap:9px;}
+.qopt{text-align:right;padding:12px 15px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);font-size:14px;color:var(--text);transition:border-color .15s;}
+.qopt:hover:not(:disabled){border-color:var(--accent);}
+.qopt.correct{border-color:var(--teal);background:var(--teal-soft);}
+.qopt.wrong{border-color:var(--red);background:var(--red-soft);}
+.qexplain{display:none;margin-top:14px;background:var(--panel-2);border-radius:9px;padding:12px 14px;font-size:13.5px;color:var(--muted);}
+.qexplain.show{display:block;}
+
+.result{text-align:center;padding:40px 10px;}
+.result .score{font-size:46px;font-weight:800;font-family:var(--mono);margin-bottom:6px;}
+.result .score.pass{color:var(--teal);}
+.result .score.fail{color:var(--red);}
+.result .msg{color:var(--muted);margin-bottom:22px;}
+.result .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px;}
+
+/* ===== gate / intro ===== */
+.hdr-btns{display:flex;gap:8px;margin-inline-start:12px}
+.hdr-btn{background:var(--panel-2);color:var(--text);border:1px solid var(--border-strong);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.hdr-star{border-color:var(--amber);color:var(--amber)}
+.ktag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;margin-bottom:6px;font-weight:700}
+.ktag-free{background:var(--teal-soft);color:var(--teal)}
+.ktag-half{background:rgba(255,180,84,.15);color:var(--amber)}
+.ktag-paid{background:var(--accent-soft);color:var(--accent)}
+.star{margin-inline-start:4px;font-size:11px}
+.pw-note{background:rgba(255,180,84,.12);color:var(--amber);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+.pw{text-align:center;padding:36px 22px}
+.pw-icon{font-size:42px}
+.pw h2{margin:8px 0}
+.pw-price{font-size:20px;font-weight:800;color:var(--amber);margin:10px 0}
+.pw-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.pw-code{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pw-code input{background:var(--panel-2);border:1px solid var(--border-strong);color:var(--text);border-radius:10px;padding:8px 12px}
+#introOv{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:999;display:none;align-items:center;justify-content:center;padding:16px}
+.sl-box{position:relative;background:var(--panel);border:1px solid var(--border-strong);border-radius:20px;max-width:520px;width:100%;padding:32px 26px 22px;text-align:center;max-height:92vh;overflow:auto}
+.sl-x{position:absolute;top:12px;inset-inline-start:14px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+.sl-icon{font-size:48px}
+.sl-box h2{margin:8px 0 12px}
+.sl-body{text-align:right;line-height:2;font-size:15px;color:var(--text)}
+.sl-body ul{padding-inline-start:20px;margin:0}
+.sl-stats{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.sl-stats div{background:var(--panel-2);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.sl-stats b{font-size:22px;color:var(--teal)}
+.sl-stats span{font-size:12px;color:var(--muted)}
+.sl-dots{display:flex;gap:6px;justify-content:center;margin:18px 0 12px}
+.sl-dots span{width:8px;height:8px;border-radius:99px;background:var(--border-strong);cursor:pointer}
+.sl-dots span.on{background:var(--accent);width:22px}
+.sl-nav{display:flex;justify-content:space-between;gap:10px}
+.sl-nav .btn[disabled]{opacity:.35;cursor:default}
+
+/* ===== themes ===== */
+:root[data-theme="light"]{
+  --bg:#F7F6FC;--panel:#FFFFFF;--panel-2:#F0EEF9;--border:rgba(30,30,70,.10);--border-strong:rgba(30,30,70,.18);
+  --text:#191B2F;--muted:#62677F;--accent:#5B4BEA;--accent-soft:rgba(91,75,234,.10);--teal:#0C8F7B;--teal-soft:rgba(12,143,123,.12);
+  --red:#D6334A;--red-soft:rgba(214,51,74,.10);--amber:#B86E0A;--soft:#383B55;--accent-text:#4A3BD0;--code-bg:#F1EFF9;--header-bg:rgba(255,255,255,.82);
+}
+:root[data-theme="light"] body{background:radial-gradient(900px 500px at 85% -10%,rgba(91,75,234,.10),transparent 60%),radial-gradient(700px 400px at -10% 20%,rgba(12,143,123,.07),transparent 60%),var(--bg)}
+:root[data-theme="light"] .btn-p,:root[data-theme="light"] .kbtn-p{color:#fff}
+:root{--grad:linear-gradient(135deg,#6D5DFC,#35E0C4)}
+:root[data-theme="light"]{--grad:linear-gradient(135deg,#5B4BEA,#0EB89F)}
+
+/* ===== header ===== */
+.header-row{max-width:1180px}
+.nav{display:flex;gap:4px;margin-inline-start:14px}
+.nav a{color:var(--muted);font-size:14px;font-weight:600;padding:7px 12px;border-radius:10px;transition:.15s}
+.nav a:hover{color:var(--text);background:var(--panel-2)}
+.nav a.on{color:var(--text);background:var(--accent-soft)}
+.overall{display:none;margin-inline-start:auto;flex:0 0 180px}
+.theme-btn{margin-inline-start:auto;background:var(--panel-2);border:1px solid var(--border);border-radius:12px;width:38px;height:38px;font-size:16px;color:var(--text)}
+.overall + .theme-btn{margin-inline-start:0}
+.nav-cta{background:var(--grad);color:#fff!important;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:12px;white-space:nowrap}
+@media(max-width:760px){.header-row{flex-wrap:wrap;gap:8px}.nav{order:5;width:100%;margin:0;overflow-x:auto}.nav-cta{display:none}}
+
+/* ===== shared ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.narrow{max-width:820px}
+.kbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:14px;border:1px solid var(--border-strong);background:var(--panel);color:var(--text);font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kbtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -12px rgba(109,93,252,.55)}
+.kbtn-p{background:var(--grad);border-color:transparent;color:#fff}
+.kbtn.sm{padding:9px 18px;font-size:13.5px;border-radius:11px}
+.kbtn[disabled]{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent-text);border-radius:99px;padding:6px 16px;font-size:13px;font-weight:700}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:74px 0}.sec.alt{background:var(--panel-2)}
+.sec-h{text-align:center;margin-bottom:36px}.sec-h h2{font-size:32px;margin:0 0 8px;letter-spacing:-.5px}.sec-h p{color:var(--muted);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid3{grid-template-columns:1fr}.sec{padding:52px 0}}
+.fcard,.ccard,.course,.plan{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.fcard:hover,.ccard:hover,.course:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 40px -22px rgba(109,93,252,.55)}
+.fi,.ci{font-size:30px;display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--accent-soft);margin-bottom:12px}
+.fcard h3,.ccard h3,.course h3{margin:0 0 6px;font-size:18px}.fcard p,.ccard p,.course p{margin:0;color:var(--muted);font-size:14.5px}
+.ccard{display:block;color:var(--text)}.ccard small{display:block;margin-top:10px;color:var(--muted);font-size:12.5px}
+.muted-s{color:var(--muted);font-size:13px}
+.page-h{padding:56px 0 18px;text-align:center;background:radial-gradient(700px 260px at 50% 0,var(--accent-soft),transparent 70%)}
+.page-h h1{font-size:40px;margin:0 0 8px}.page-h p{margin:0;color:var(--muted)}
+.cta-box{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* ===== hero ===== */
+.hero2{padding:70px 0 50px;position:relative;overflow:hidden}
+.hero2::before{content:"";position:absolute;inset:-120px -60px auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(109,93,252,.28),transparent 65%);filter:blur(10px);pointer-events:none}
+.hero2-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
+@media(max-width:900px){.hero2-in{grid-template-columns:1fr}}
+.hero2 h1{font-size:58px;line-height:1.25;margin:18px 0 14px;letter-spacing:-1.5px}
+@media(max-width:600px){.hero2 h1{font-size:38px}}
+.hero2 p{font-size:17px;color:var(--muted);max-width:560px}
+.hero2-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.stats{display:flex;gap:26px;margin-top:8px}.stats div{display:flex;flex-direction:column}.stats b{font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.stats span{font-size:13px;color:var(--muted)}
+.hero2-vis{position:relative;min-height:290px}
+.codecard{background:var(--panel);border:1px solid var(--border-strong);border-radius:20px;box-shadow:0 30px 70px -30px rgba(80,60,220,.55);overflow:hidden;transform:rotate(-2deg)}
+.cc-bar{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--panel-2)}
+.cc-bar i{width:11px;height:11px;border-radius:50%;background:#FF6B7A}.cc-bar i:nth-child(2){background:#FFB454}.cc-bar i:nth-child(3){background:#35E0C4}.cc-bar span{margin-inline-start:auto;color:var(--muted);font-size:12px;font-family:var(--mono)}
+.codecard pre{margin:0;padding:20px;font-family:var(--mono);font-size:14px;line-height:1.9;color:var(--soft);white-space:pre-wrap;text-align:left}
+.floatcard{position:absolute;background:var(--panel);border:1px solid var(--border-strong);border-radius:14px;padding:10px 16px;font-weight:700;font-size:13.5px;box-shadow:0 14px 34px -16px rgba(0,0,0,.45);animation:fl 5s ease-in-out infinite}
+.fc1{bottom:-18px;inset-inline-start:-6px}.fc2{top:-18px;inset-inline-end:-6px;animation-delay:-2.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+
+/* steps / cert */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:800px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;text-align:center}
+.step .sn{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800}
+.step p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.cert-sec{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}@media(max-width:850px){.cert-sec{grid-template-columns:1fr}}
+.cert-sec h2{font-size:32px;margin:14px 0}.cert-sec p{color:var(--muted)}
+.cert-mini{perspective:900px}.cm-b{background:linear-gradient(135deg,#FFFDF8,#F6F0E2);color:#1B1F4B;border:3px double #B8934A;border-radius:10px;padding:26px 20px;text-align:center;transform:rotateY(-8deg) rotate(1deg);box-shadow:0 30px 60px -28px rgba(0,0,0,.5)}
+.cm-t{font-weight:800;font-size:24px}.cm-s{color:#B8934A;font-size:11px;letter-spacing:2px;margin:2px 0 14px;font-family:Georgia,serif}.cm-n{font-weight:800;font-size:22px}
+.cm-l{height:2px;background:#B8934A;width:50%;margin:10px auto}.cm-e{font-family:Georgia,serif;font-size:17px;margin-bottom:18px}
+.cm-f{display:flex;justify-content:space-between;align-items:center;font-size:12px}.cm-f i{font-style:normal;color:#B8934A;font-size:22px}
+
+/* courses */
+.searchbar{max-width:460px;margin:20px auto 12px}.searchbar input{width:100%;padding:13px 18px;border-radius:14px;border:1px solid var(--border-strong);background:var(--panel);color:var(--text);font:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.chip{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;font-size:13.5px;font-weight:600}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cr-i{font-size:30px}.cr-meta{color:var(--muted);font-size:12.5px;margin:12px 0}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px}@media(max-width:700px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;padding:30px}.plan.hot{border:2px solid var(--accent);box-shadow:0 24px 60px -30px rgba(109,93,252,.6)}
+.badge-hot{position:absolute;top:-13px;inset-inline-start:22px;background:var(--grad);color:#fff;border-radius:99px;padding:3px 14px;font-size:12px;font-weight:700}
+.plan h3{margin:0 0 6px;font-size:20px}.pl-price{font-size:34px;font-weight:800;margin:6px 0 14px}.pl-price.soft{font-size:17px;color:var(--amber)}
+.plan ul{list-style:none;padding:0;margin:0 0 22px}.plan li{padding:7px 0 7px 0;color:var(--soft);font-size:14.5px}.plan li::before{content:"✓";color:var(--teal);font-weight:800;margin-inline-end:8px}
+.faq{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:10px}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--muted)}
+.about h2{margin:34px 0 10px}.about p{color:var(--soft)}.ticks{list-style:none;padding:0}.ticks li{padding:6px 0;color:var(--soft)}.ticks li::before{content:"✓";color:var(--teal);font-weight:800;margin-inline-end:10px}
+
+/* footer */
+.site-foot{border-top:1px solid var(--border);padding:44px 0 20px;margin-top:20px;background:var(--panel)}
+.site-foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}@media(max-width:700px){.site-foot .wrap{grid-template-columns:1fr}}
+.site-foot b{display:block;margin-bottom:8px}.site-foot a{display:block;color:var(--muted);font-size:14px;padding:3px 0}.site-foot p{color:var(--muted);font-size:14px;margin:8px 0 0}
+.copy{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+#appShell{min-height:70vh}
+
+/* ===== exam ===== */
+.ex-card{text-align:center;max-width:760px;margin:10px auto}.ex-ico{font-size:46px}
+.ex-facts{display:flex;gap:12px;justify-content:center;margin:16px 0;flex-wrap:wrap}.ex-facts div{background:var(--panel-2);border-radius:14px;padding:12px 20px;display:flex;flex-direction:column}.ex-facts b{font-size:24px;color:var(--teal)}.ex-facts span{font-size:12px;color:var(--muted)}
+.ex-pass{background:var(--teal-soft);color:var(--teal);border-radius:12px;padding:10px;margin:12px 0;font-weight:700}
+.ex-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ex-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.ex-bar{height:6px;background:var(--panel-2);border-radius:6px;margin:8px 0 18px;overflow:hidden}.ex-bar span{display:block;height:100%;background:var(--grad)}
+.ex-q{text-align:right;font-size:18px;line-height:1.9;margin:0 0 14px}
+.ex-opts{display:flex;flex-direction:column;gap:10px;text-align:right}
+.ex-opt{display:flex;gap:12px;align-items:center;background:var(--panel-2);border:1.5px solid var(--border);border-radius:14px;padding:13px 16px;color:var(--text);font:inherit;font-size:15px;text-align:right}
+.ex-opt:hover{border-color:var(--accent)}.ex-opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.ex-l{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--panel);border:1px solid var(--border-strong);font-size:13px;flex:0 0 auto}
+.ex-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px}.ex-dots i{width:12px;height:12px;border-radius:50%;background:var(--border-strong);cursor:pointer}.ex-dots i.done{background:var(--teal)}.ex-dots i.cur{outline:2px solid var(--accent);outline-offset:2px}
+.ex-score{font-size:64px;font-weight:900}.ex-score.ok{color:var(--teal)}.ex-score.bad{color:var(--red)}
+.ex-rev{text-align:right;background:var(--panel-2);border-radius:14px;padding:14px 16px;margin:10px 0;font-size:14px}.r-bad{color:var(--red);margin-top:6px}.r-ok{color:var(--teal)}.r-ex{color:var(--muted);margin-top:4px;font-size:13px}
+.cert-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right;margin:14px 0}@media(max-width:600px){.cert-form{grid-template-columns:1fr}}
+.cert-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}.cert-form input{padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--panel);color:var(--text);font:inherit;font-size:15px}
+.btn[disabled]{opacity:.4;cursor:default}
+:root{color-scheme:dark;--accent-text:#b7afff;--header-bg:#0a0b10ee}
+:root[data-theme=light]{color-scheme:light}
+header{background:var(--header-bg)}
+#member,.tabs,.links,#lookup,.rowx{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#member{margin-inline-start:auto;font-size:14px;gap:16px}
+#member>a:not(.kbtn),.sheet a:not(.kbtn),.link,.dashboard>a{color:var(--accent-text);font-weight:bold}
+.kbtn-p,.btn-p{background:linear-gradient(125deg,#634df1,#4742c9);box-shadow:0 6px 20px #6555ee20}
+.link{border:0;background:none;padding:0}
+.auth-wrap{padding:clamp(26px,8vh,95px) 16px;display:grid;place-items:center;min-height:70vh}
+.sheet,dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:24px;min-width:0;margin-bottom:14px;overflow-wrap:anywhere}
+.auth{width:min(440px,100%);padding:clamp(20px,5vw,36px);position:relative;box-shadow:0 22px 65px #24205714}
+.auth:before{content:"";position:absolute;inset:0 10% auto;height:3px;border-radius:4px;background:var(--grad)}
+.auth h1{font-size:26px;margin:12px 0 0}
+.sheet p,dialog p,.stack small,.loading{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.stack{display:grid;gap:14px;min-width:0}
+.stack>*{min-width:0}
+.stack label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.stack input:not([type=checkbox]),.stack textarea,#lookup input{background:var(--bg);color:var(--text);border:1px solid var(--border-strong);font:inherit;border-radius:12px;padding:11px 14px;width:100%;min-width:0;font-weight:400}
+.stack input[dir=ltr]{font:16px/1.6 system-ui}
+.stack input[type=file]{font-size:12px;padding:10px}
+.stack .check{display:flex;align-items:center;gap:10px}
+.check input{min-width:18px;height:18px;accent-color:var(--accent)}
+.stack small{margin:-6px 0 0;font-size:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.links{margin-top:22px;border-top:1px solid var(--border);padding-top:16px;font-size:13px;justify-content:space-between}
+[role=alert],.danger{color:var(--red);font-size:14px}
+[role=alert]:empty{display:none}
+.notice{text-align:center;background:rgba(255,176,51,.1);color:var(--amber);font-size:13px;padding:8px 14px}
+.dashboard{width:min(1060px,94%);margin:38px auto}
+.rowx,.tools{justify-content:space-between}
+.rowx h1{font-size:clamp(21px,4vw,30px)}
+.rowx p{margin:4px 0}
+.two,.metrics{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bank{border-radius:16px;background:var(--accent-soft);padding:18px;margin:20px 0}
+.bank b{display:block;font:600 clamp(17px,2.4vw,24px) monospace;margin:14px 0;text-align:center}
+.price{font-size:26px;font-weight:bold;color:var(--accent-text)}
+.state{border-radius:24px;display:inline-flex;font-size:13px;padding:6px 14px;font-weight:bold}
+.approved{color:var(--teal);background:var(--teal-soft)}
+.rejected,.revoked{color:var(--red);background:var(--red-soft)}
+.pending{color:var(--amber);background:#ffa90017}
+.metrics{grid-template-columns:repeat(3,1fr);font-size:14px}
+.metrics b{font-size:30px;display:block}
+.metrics .sheet:first-child{color:var(--accent-text);background:var(--accent-soft)}
+.tools{margin:14px 0 24px}
+#lookup input{flex:1;font-size:14px}
+details.sheet{margin-top:18px;padding:16px;cursor:pointer}
+dialog{margin:auto;width:min(940px,94vw);max-height:92vh}
+dialog::backdrop{background:#09082199;backdrop-filter:blur(4px)}
+.receipt{display:block;max-width:100%;height:auto;margin:auto;border-radius:12px}
+.loading{text-align:center;padding:35px}
+@media(max-width:850px){.two{grid-template-columns:1fr}.dashboard{margin:20px auto}.metrics{gap:7px}.metrics .sheet{font-size:12px;padding:10px}.metrics b{font-size:22px}.tabs{gap:6px}.tabs .sm{font-size:12px;padding:7px 10px}.overall{order:6;flex:0 0 100%}.sheet,dialog{padding:17px}.auth-wrap{min-height:0}.auth{padding:22px}.header-row{flex-wrap:wrap}#member{gap:9px}.theme-btn{width:32px;height:32px}#member .sm{padding:7px 11px}.rowx{gap:8px}}
+
+
+@media(max-width:760px){.hero2 h1{overflow-wrap:anywhere}.hero2-in,.hero2-txt,.hero2-vis,.codecard,.grid3>*{min-width:0}.codecard pre{overflow:auto}.pg-grid>*{min-width:0}}</style>
+<script>try{var t=localStorage.getItem("kd_theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}
+
+const el=id=>document.getElementById(id);
+
+const prefix='kd_public_', _subActive=false;
+let ready=false;
+const TOPICS=[{"id":"stage0","name":"آماده‌سازی","desc":"قبل از هر کدی، باید ابزارت رو بشناسی","covers":["VS Code","ساختار فایل‌ها","Terminal","Browser DevTools","Git و GitHub","خواندن خطاها و Debug"],"kind":"theory","icon":"🧠","levels":[{"lessons":[{"title":"ابزارهایی که واقعاً بهشون نیاز داری","content":"\u003cp>قبل از نوشتن اولین خط کد، این ابزارها رو نصب و باهاشون آشنا شو — بدون این‌ها، حتی بهترین آموزش هم به دردت نمی‌خوره:\u003c/p>\u003cul>\u003cli>\u003cb>VS Code:\u003c/b> ویرایشگر کدی که تقریباً همهٔ دولوپرهای فرانت/بک‌اند باهاش کار می‌کنن.\u003c/li>\u003cli>\u003cb>Terminal:\u003c/b> خط‌فرمان کامپیوترت — همون‌جایی که دستورهایی مثل \u003ccode class='inline'>node server.js\u003c/code> یا \u003ccode class='inline'>npm install\u003c/code> رو اجرا می‌کنی.\u003c/li>\u003cli>\u003cb>Browser DevTools:\u003c/b> با زدن F12 توی مرورگر باز می‌شه؛ تب Console برای دیدن خطاها و لاگ‌ها، تب Elements برای دیدن HTML/CSS زنده، تب Network برای دیدن درخواست‌ها.\u003c/li>\u003cli>\u003cb>Git و GitHub:\u003c/b> Git تاریخچهٔ تغییرات کدت رو نگه می‌داره؛ GitHub جایی‌ست که این تاریخچه رو آنلاین ذخیره و به اشتراک می‌ذاری.\u003c/li>\u003c/ul>\u003cp>\u003cb>ساختار فایل‌ها:\u003c/b> هر پروژه یک پوشهٔ اصلی داره که داخلش فایل‌ها و زیرپوشه‌های منطقی (مثل html/, css/, js/) قرار می‌گیرن — بی‌نظمی توی فایل‌ها یعنی سردرگمی توی کد.\u003c/p>","exercise":"VS Code رو باز کن، یک پوشهٔ جدید به اسم web-course بساز، و توش یک فایل index.html خالی درست کن. بعد Terminal رو داخل VS Code باز کن (Ctrl+`) و دستور `dir` (ویندوز) یا `ls` (مک/لینوکس) رو بزن تا فایل‌های پوشه رو ببینی."},{"title":"چطور خطا بخونیم و Debug کنیم","content":"\u003cp>مهم‌ترین مهارت یک برنامه‌نویس، \u003cb>نترسیدن از خطا\u003c/b>ست. وقتی کدت کار نکرد:\u003c/p>\u003cul>\u003cli>اول Console توی DevTools رو باز کن — خطا معمولاً دقیقاً می‌گه مشکل توی کدوم فایل و کدوم خطه.\u003c/li>\u003cli>پیام خطا رو کامل بخون، نه فقط نگاه سطحی — اسم خطا (مثل \u003ccode class='inline'>TypeError\u003c/code> یا \u003ccode class='inline'>SyntaxError\u003c/code>) خودش نیمی از مشکل رو نشون می‌ده.\u003c/li>\u003cli>اگه گیر کردی، خود پیام خطا رو کپی کن و جست‌وجو کن یا بیارش همین‌جا توی چت.\u003c/li>\u003c/ul>\u003cp>Debug کردن یعنی قدم‌به‌قدم فرض‌هات دربارهٔ کد رو با \u003ccode class='inline'>console.log\u003c/code> تست کنی تا دقیقاً بفهمی کجا رفتار واقعی با انتظارت فرق می‌کنه.\u003c/p>","exercise":"عمداً توی یک فایل جاوااسکریپت یک خطای تایپی بساز (مثلاً `consol.log` به‌جای `console.log`) و ببین DevTools چه پیام خطایی نشون می‌ده."},{"title":"Terminal: دستورهای ضروری","content":"\u003cp>Terminal سریع‌ترین راه کنترل کامپیوتر است. دستورهای اصلی: \u003ccode class='inline'>cd\u003c/code> (رفتن به پوشه)، \u003ccode class='inline'>ls\u003c/code> یا \u003ccode class='inline'>dir\u003c/code> (فهرست فایل)، \u003ccode class='inline'>mkdir\u003c/code> (ساخت پوشه)، \u003ccode class='inline'>rm\u003c/code> (حذف؛ برگشت ندارد!) و \u003ccode class='inline'>cat\u003c/code> (نمایش فایل). با کلید Tab نام‌ها کامل می‌شوند و با ↑ دستور قبلی برمی‌گردد.\u003c/p>","exercise":"یک پوشه بساز، واردش شو، یک فایل بساز و محتوایش را با cat ببین."},{"title":"مدیریت پکیج و Node/npm","content":"\u003cp>برای اجرای ابزارهای مدرن، Node.js را نصب کن. \u003ccode class='inline'>npm init -y\u003c/code> فایل package.json می‌سازد و \u003ccode class='inline'>npm install نام\u003c/code> یک کتابخانه اضافه می‌کند. پوشهٔ node_modules را هرگز در Git نگذار.\u003c/p>","exercise":"با npm یک پکیج نصب کن و در package.json پیدایش کن."},{"title":"وب چطور کار می‌کند: از آدرس تا صفحه","content":"\u003cp>وقتی آدرسی را می‌زنی، مرورگر با DNS آدرس IP را پیدا می‌کند، با HTTP/HTTPS درخواست می‌فرستد، سرور HTML/CSS/JS برمی‌گرداند و مرورگر آن را رندر می‌کند. این زنجیره را بشناسی، دیباگ بسیار آسان‌تر می‌شود.\u003c/p>","exercise":"در DevTools تب Network یک سایت را باز کن و ببین چه درخواست‌هایی رفت."},{"title":"روش درست یادگیری برنامه‌نویسی: تمرین عمدی، نه تماشا","content":"\u003cp>بزرگ‌ترین دام مبتدی‌ها \u003cb>«جهنم آموزش» (tutorial hell)\u003c/b> است: ویدیو می‌بینی، همه‌چیز سرراست به‌نظر می‌رسد، ولی وقتی صفحه‌ی خالی را می‌بینی هیچ‌چیز یادت نیست. برنامه‌نویسی مهارت است نه حفظیات؛ مثل رانندگی که با تماشا یاد نمی‌گیری. قاعده‌ی ۲۰/۸۰: ۲۰٪ زمانت را برای دیدن/خواندن و ۸۰٪ را برای \u003cb>نوشتن کد با دست خودت\u003c/b> بگذار. بعد از هر درس، بدون نگاه‌کردن، همان را از نو بنویس و بعد یک چیز را تغییر بده. تکرار فاصله‌دار (امروز، ۳ روز بعد، یک هفته بعد) یادگیری را ماندگار می‌کند. هر روز کم ولی منظم از ماراتن آخر هفته بهتر است: ۴۵ دقیقه‌ی روزانه از ۶ ساعت در هفته‌ی یکبار مؤثرتر است. خطا دشمن نیست؛ هر ارور یک راهنماست.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>برنامه‌ی هفته\u003c/div>\u003cpre>\u003ccode>روز ۱: ۱۰ دقیقه درس + ۳۰ دقیقه نوشتن دستی + ۵ دقیقه یادداشت\nروز ۲: مرور درس دیروز بدون نگاه کردن + تمرین تازه\nروز ۴: بازنویسی همان تمرین روز ۱ از صفر (تکرار فاصله‌دار)\nروز ۷: یک مینی‌پروژه‌ی کوچک که فقط از چیزهای هفته استفاده کند\u003c/code>\u003c/pre>\u003c/div>","exercise":"برای این هفته یک برنامه‌ی ۴۵ دقیقه‌ای روزانه بنویس و بعد از هر روز یک خط «چه چیزی از نو نوشتم» ثبت کن."},{"title":"VS Code: نصب، افزونه‌ها و تنظیمات که کار را سریع می‌کنند","content":"\u003cp>VS Code رایگان‌ترین و محبوب‌ترین ویرایشگر است. بعد از نصب این تنظیمات را روشن کن: \u003cb>Auto Save\u003c/b> (ذخیره‌ی خودکار)، \u003cb>Format on Save\u003c/b> (مرتب‌شدن خودکار کد)، اندازه‌ی فونت راحت و زوم. افزونه‌های پایه: \u003cb>Prettier\u003c/b> (قالب‌بندی)، \u003cb>ESLint\u003c/b> (یافتن خطا)، \u003cb>Live Server\u003c/b> (اجرای زنده‌ی HTML)، \u003cb>GitLens\u003c/b> (تاریخچه‌ی گیت) و یک بسته‌ی فارسی/راست‌چین اگر لازم داشتی. بیش از ۱۰ افزونه نصب نکن؛ کند می‌شود. میانبرهای حیاتی: \u003ckbd>Ctrl+P\u003c/kbd> باز کردن فایل با نام، \u003ckbd>Ctrl+Shift+P\u003c/kbd> پالت دستورها، \u003ckbd>Ctrl+`\u003c/kbd> ترمینال، \u003ckbd>Alt+↑/↓\u003c/kbd> جابجایی خط و \u003ckbd>Ctrl+D\u003c/kbd> انتخاب کلمه‌ی بعدی مشابه.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>settings.json\u003c/div>\u003cpre>\u003ccode>{\n  &quot;files.autoSave&quot;: &quot;afterDelay&quot;,\n  &quot;editor.formatOnSave&quot;: true,\n  &quot;editor.defaultFormatter&quot;: &quot;esbenp.prettier-vscode&quot;,\n  &quot;editor.fontSize&quot;: 15,\n  &quot;editor.wordWrap&quot;: &quot;on&quot;,\n  &quot;files.trimTrailingWhitespace&quot;: true\n}\u003c/code>\u003c/pre>\u003c/div>","exercise":"VS Code را نصب و Live Server را روی یک فایل index.html ساده اجرا کن."},{"title":"فایل، پوشه و مسیر: مطلق، نسبی و ریشه‌ی پروژه","content":"\u003cp>یکی از رایج‌ترین خطاهای مبتدی «فایل پیدا نشد» است و ریشه‌اش درک نکردن \u003cb>مسیر\u003c/b> است. مسیر \u003cb>مطلق\u003c/b> از ریشه‌ی دیسک شروع می‌شود (\u003ccode>C:\\Users\\ali\\proj\\img\\a.png\u003c/code> یا \u003ccode>/home/ali/proj/img/a.png\u003c/code>) و فقط روی همان کامپیوتر کار می‌کند. مسیر \u003cb>نسبی\u003c/b> از جای فایل فعلی حساب می‌شود و با جابجایی کل پروژه هم کار می‌کند: \u003ccode>./\u003c/code> همین پوشه، \u003ccode>../\u003c/code> یک پوشه بالاتر. در وب، \u003ccode>/img/a.png\u003c/code> با اسلش اول یعنی «از ریشه‌ی سایت». نام فایل‌ها را کوچک و انگلیسی و بدون فاصله بنویس (\u003ccode>my-photo.png\u003c/code>) چون سرورهای لینوکس به حروف کوچک/بزرگ حساس‌اند. ساختار استاندارد: \u003ccode>index.html\u003c/code> در ریشه و پوشه‌های \u003ccode>css/\u003c/code>، \u003ccode>js/\u003c/code>، \u003ccode>img/\u003c/code>.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>ساختار پوشه‌ها\u003c/div>\u003cpre>\u003ccode>proj/\n├─ index.html\n├─ css/style.css\n├─ js/app.js\n└─ img/logo.png\n\n&lt;!-- داخل index.html --&gt;\n&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;\n&lt;img src=&quot;img/logo.png&quot; alt=&quot;لوگو&quot;&gt;\n\n/* داخل css/style.css (یک پوشه بالاتر برو) */\nbackground: url(&quot;../img/logo.png&quot;);\u003c/code>\u003c/pre>\u003c/div>","exercise":"یک پروژه با پوشه‌های css/js/img بساز و تصویر را از یک زیرپوشه‌ی دیگر با مسیر نسبی فراخوانی کن."},{"title":"پرسیدن سؤال خوب و جست‌وجوی مؤثر در گوگل","content":"\u003cp>برنامه‌نویس حرفه‌ای هم هر روز گوگل می‌کند؛ فرق در \u003cb>چگونه\u003c/b> جست‌وجوکردن است. فرمول جست‌وجو: \u003ci>زبان/ابزار + مشکل + پیام خطا\u003c/i> به انگلیسی و عین متن خطا داخل گیومه: \u003ccode>\"Cannot read properties of undefined\" javascript\u003c/code>. اطلاعات خصوصی (نام، رمز، آدرس سرور) را حذف کن. سایت‌های معتبر: MDN، مستندات رسمی، Stack Overflow، GitHub Issues. سؤال خوب (برای دوست، فروم یا هوش مصنوعی) پنج جزء دارد: ۱) هدفم چیست؛ ۲) چه کدی نوشتم (حداقل نمونه‌ی قابل‌اجرا)؛ ۳) چه انتظاری داشتم؛ ۴) چه اتفاقی افتاد (متن کامل خطا)؛ ۵) چه چیزهایی را امتحان کردم. بسیاری از مشکل‌ها همان لحظه‌ی نوشتن سؤال حل می‌شوند (روش «اردک لاستیکی»).\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>قالب یک سؤال خوب\u003c/div>\u003cpre>\u003ccode>هدف: دکمه‌ی «ارسال» فرم را بعد از پر شدن فعال کنم.\nکد: (۱۰ خط حداقلی که مشکل را نشان می‌دهد)\nانتظار: دکمه وقتی هر دو فیلد پر شد فعال شود.\nنتیجه: دکمه همیشه غیرفعال می‌ماند؛ در کنسول خطایی نیست.\nامتحان کردم: console.log مقدار فیلد را درست چاپ می‌کند؛ رویداد change را هم امتحان کردم.\u003c/code>\u003c/pre>\u003c/div>","exercise":"یک مشکل واقعی که اخیراً داشتی را در قالب پنج‌جزئی بالا بنویس."},{"title":"مستندات خواندن: MDN و رسیدن به پاسخ بدون ویدیو","content":"\u003cp>مستندات رسمی دقیق‌ترین و به‌روزترین منبع‌اند. روی \u003cb>MDN Web Docs\u003c/b> هر صفحه همین ساختار را دارد: خلاصه‌ی یک‌خطی بالا، \u003cb>Syntax\u003c/b> (شکل فراخوانی)، \u003cb>Parameters\u003c/b> و \u003cb>Return value\u003c/b>، \u003cb>Examples\u003c/b> قابل‌اجرا و \u003cb>Browser compatibility\u003c/b> (آیا در مرورگرهای هدف پشتیبانی می‌شود). روش خواندن: اول مثال را اجرا کن، بعد Syntax را بخوان، و آخر مرور کن چه حالت‌های خاصی ذکر شده (مثلاً «اگر آرایه خالی باشد خطا می‌دهد»). نشانه‌ی ⚠ «Deprecated» یعنی استفاده نکن. برای ابزارها (npm، Git، Python) مستندات رسمی و دستور \u003ccode>--help\u003c/code> را اول ببین. عادت به خواندن مستندات تو را از «کپی‌کننده‌ی کد» به «مهندس» تبدیل می‌کند.\u003c/p>","exercise":"صفحه‌ی MDN مربوط به Array.prototype.map را باز کن و ۳ حالت خاص که در Description ذکر شده را پیدا کن."},{"title":"آشنایی اول با DevTools و Console مرورگر","content":"\u003cp>مرورگر ابزار توسعه دارد که با \u003ckbd>F12\u003c/kbd> یا کلیک راست ← Inspect باز می‌شود. پنل‌های مهم: \u003cb>Elements\u003c/b> (ساختار و CSS زنده؛ می‌توانی مقدارها را همان‌جا تغییر بدهی و نتیجه را فوری ببینی)، \u003cb>Console\u003c/b> (خطاها و اجرای جاوااسکریپت)، \u003cb>Network\u003c/b> (درخواست‌های شبکه، کد وضعیت و زمان) و \u003cb>Application\u003c/b> (کوکی و localStorage). در Console می‌توانی کد بنویسی: \u003ccode>document.title\u003c/code>، \u003ccode>2 + 2\u003c/code>. با \u003ccode>console.log()\u003c/code> مقدار متغیر را چاپ می‌کنی، \u003ccode>console.table()\u003c/code> آرایه‌ها را جدول می‌کند و \u003ccode>console.error()\u003c/code> قرمز نشان می‌دهد. خطاهای قرمز را از \u003cb>بالا\u003c/b> بخوان: اولین خطا معمولاً علت بقیه است. تغییرات DevTools موقت است و با رفرش از بین می‌رود.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>Console\u003c/div>\u003cpre>\u003ccode>console.log(&#x27;سلام&#x27;);\nconsole.table([{ name: &#x27;ali&#x27;, age: 30 }, { name: &#x27;sara&#x27;, age: 25 }]);\nconsole.error(&#x27;این یک خطای نمایشی است&#x27;);\ndocument.querySelectorAll(&#x27;a&#x27;).length   // تعداد لینک‌های صفحه\u003c/code>\u003c/pre>\u003c/div>","exercise":"در یک سایت دلخواه با Inspect رنگ یک عنوان را عوض کن و در Network ببین صفحه چند درخواست می‌فرستد."},{"title":"JSON و فرمت‌های داده: زبان مشترک برنامه‌ها","content":"\u003cp>برنامه‌ها با هم از طریق \u003cb>داده‌ی متنی ساختاریافته\u003c/b> حرف می‌زنند. رایج‌ترین فرمت \u003cb>JSON\u003c/b> است: شیء با \u003ccode>{ }\u003c/code> و جفت‌های «کلید: مقدار»، آرایه با \u003ccode>[ ]\u003c/code>. قواعد سخت‌گیرانه: کلیدها حتماً با \u003cb>دابل‌کوتیشن\u003c/b>، بدون ویرگول آخر، بدون کامنت، مقدارها فقط رشته/عدد/بولین/\u003ccode>null\u003c/code>/شیء/آرایه (\u003ccode>undefined\u003c/code> و تابع ندارد). در جاوااسکریپت \u003ccode>JSON.stringify(obj)\u003c/code> شیء را به رشته و \u003ccode>JSON.parse(str)\u003c/code> رشته را به شیء تبدیل می‌کند؛ ورودی خراب خطا می‌دهد پس در \u003ccode>try/catch\u003c/code> بگذار. فرمت‌های دیگر: CSV (جدول ساده)، XML (قدیمی‌تر)، YAML (تنظیمات). ابزار آنلاین «JSON Formatter» برای پیدا کردن اشتباه ویرگول و کوتیشن مفید است.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>json-intro.js\u003c/div>\u003cpre>\u003ccode>const raw = &#x27;{&quot;name&quot;:&quot;علی&quot;,&quot;skills&quot;:[&quot;html&quot;,&quot;css&quot;],&quot;address&quot;:{&quot;city&quot;:&quot;شیراز&quot;}}&#x27;;\nconst user = JSON.parse(raw);\nconsole.log(user.skills[0], user.address.city);\n\ntry { JSON.parse(&quot;{name: &#x27;ali&#x27;}&quot;); }          // کلید بدون کوتیشن و تک‌کوتیشن: نامعتبر\ncatch (e) { console.log(&#x27;خطا:&#x27;, e.message); }\nconsole.log(JSON.stringify(user, null, 2));\u003c/code>\u003c/pre>\u003c/div>","exercise":"یک شیء JSON برای اطلاعات خودت (نام، مهارت‌ها به‌صورت آرایه، آدرس به‌صورت شیء تودرتو) بنویس و با JSON.parse بخوان."},{"title":"تفکر الگوریتمی: شبه‌کد و شکستن مسئله","content":"\u003cp>قبل از نوشتن کد، \u003cb>فکر کن\u003c/b>. چهار گام: ۱) مسئله را با کلمات خودت بازنویسی کن؛ ۲) ورودی و خروجی و چند مثال (از جمله حالت مرزی: خالی، منفی، بسیار بزرگ) بنویس؛ ۳) راه‌حل را به \u003cb>شبه‌کد\u003c/b> (دستورهای فارسی/انگلیسی ساده) تبدیل کن؛ ۴) آن را به کوچک‌ترین تکه‌ها بشکن و هر تکه را جدا حل کن. مثال: «میانگین نمره‌های بالای ۱۰» ← فیلتر کن، جمع بزن، تقسیم کن (و اگر لیست خالی شد چه؟). تصمیم‌های شرطی را با جدول درستی یا درخت تصمیم ببین. بعد از نوشتن کد، با دست روی کاغذ برای یک نمونه اجرایش کن (trace). اگر گیر کردی، مسئله را ساده‌تر کن (فقط برای یک عنصر) و بعد تعمیم بده.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>شبه‌کد\u003c/div>\u003cpre>\u003ccode>ورودی: لیستی از عددها\nاگر لیست خالی است: «بدون مقدار» برگردان\nبزرگ‌ترین = اولین عنصر\nبرای هر عنصر بعدی:\n    اگر از بزرگ‌ترین بزرگ‌تر است: بزرگ‌ترین = آن عنصر\nبرگردان بزرگ‌ترین\u003c/code>\u003c/pre>\u003c/div>","exercise":"شبه‌کد «بزرگ‌ترین عدد یک لیست» را بنویس و برای لیست خالی هم تصمیم بگیر."},{"title":"انگلیسی فنی: واژه‌هایی که هر روز می‌بینی","content":"\u003cp>مستندات و خطاها به انگلیسی‌اند؛ لازم نیست مسلط باشی، فقط واژگان فنی تکراری را بشناسی. نمونه‌ها: \u003cb>undefined / not found\u003c/b> (تعریف نشده / پیدا نشد)، \u003cb>unexpected token\u003c/b> (نویسه‌ی غیرمنتظره، معمولاً ویرگول یا پرانتز جا افتاده)، \u003cb>permission denied\u003c/b> (دسترسی ممنوع)، \u003cb>timeout\u003c/b> (پایان مهلت)، \u003cb>deprecated\u003c/b> (منسوخ)، \u003cb>null / empty\u003c/b> (تهی/خالی)، \u003cb>argument / parameter\u003c/b> (آرگومان/پارامتر)، \u003cb>deploy / build / commit\u003c/b>. هنگام خواندن خطا، سه چیز را پیدا کن: \u003cb>نوع\u003c/b> خطا (TypeError)، \u003cb>پیام\u003c/b> و \u003cb>محل\u003c/b> (فایل:خط). متن را کامل در مترجم نینداز؛ کلید‌واژه‌ها را بفهم. یک فایل «واژه‌نامه‌ی شخصی» نگه دار و هر واژه‌ی جدید را با یک مثال کد در آن بنویس.\u003c/p>","exercise":"۱۰ واژه‌ی فنی که در این هفته دیدی را با ترجمه و یک مثال در فایل واژه‌نامه ثبت کن."},{"title":"مدیریت زمان و پروژه‌ی کوچک: پومودورو و قانون یک‌قدم کوچک","content":"\u003cp>مغز در حالت تمرکز عمیق بهتر یاد می‌گیرد. \u003cb>تکنیک پومودورو\u003c/b>: ۲۵ دقیقه تمرکز کامل روی یک کار (گوشی دور از دسترس) و ۵ دقیقه استراحت؛ بعد از چهار دور ۲۰ دقیقه استراحت بلند. قبل از شروع، هدف همان دور را در یک جمله بنویس («فرم ورود را با اعتبارسنجی بسازم»). قانون \u003cb>یک‌قدم کوچک\u003c/b>: وقتی انگیزه نداری فقط ۵ دقیقه شروع کن؛ شروع‌کردن سخت‌ترین بخش است. کار بزرگ را به وظایف ≤ ۱ ساعت بشکن و آنها را در یک تابلو (Trello، Notion یا یک فایل متنی) با سه ستون «انجام بده، در حال انجام، انجام شد» ببین. هر شب ۵ دقیقه برای فردا برنامه بنویس تا صبح بدون تصمیم‌گیری شروع کنی. خستگی و خواب کافی بخشی از یادگیری‌اند، نه اتلاف وقت.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>تخته‌ی کارها\u003c/div>\u003cpre>\u003ccode>[ ] ساختار HTML صفحه (۳۰ دقیقه)\n[ ] استایل هدر و منو (۴۰ دقیقه)\n[ ] بخش درباره‌ی من (۲۵ دقیقه)\n[ ] ریسپانسیو برای موبایل (۴۵ دقیقه)\n[ ] انتشار روی GitHub Pages (۳۰ دقیقه)\u003c/code>\u003c/pre>\u003c/div>","exercise":"برای پروژه‌ی کوچک این هفته (مثلاً یک صفحه‌ی شخصی) ۵ وظیفه‌ی کمتر از یک ساعت بنویس."},{"title":"ایمنی مبتدی: رمز، کلید API و چیزهایی که هرگز منتشر نمی‌کنیم","content":"\u003cp>اشتباهات اولیه گران تمام می‌شوند: مبتدی‌ها \u003cb>کلید API یا رمز دیتابیس\u003c/b> را داخل کد می‌نویسند و روی GitHub عمومی می‌گذارند؛ ربات‌ها در چند دقیقه آن را پیدا می‌کنند. قواعد: ۱) رازها را در فایل \u003ccode>.env\u003c/code> بگذار و آن را در \u003ccode>.gitignore\u003c/code> بنویس؛ ۲) فقط \u003ccode>.env.example\u003c/code> بدون مقدار را commit کن؛ ۳) اگر راز لو رفت، فوراً آن را \u003cb>باطل و دوباره بساز\u003c/b> (پاک کردن commit کافی نیست چون در تاریخچه می‌ماند)؛ ۴) از یک مدیر رمز (Bitwarden) و رمزهای متفاوت و طولانی استفاده کن و ورود دومرحله‌ای را روی GitHub و ایمیل روشن کن؛ ۵) از اسکریپت و افزونه‌ی ناشناس بدون بررسی اجرا نکن؛ ۶) کد پیامکی و رمز را هیچ‌وقت به کسی نگو. داده‌ی واقعی افراد را در پروژه‌ی آموزشی استفاده نکن.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>فایل‌های محیطی\u003c/div>\u003cpre>\u003ccode># .gitignore\n.env\nnode_modules/\n*.log\n.DS_Store\n\n# .env.example (این را commit کن، بدون مقدار واقعی)\nDATABASE_URL=\nAPI_KEY=\u003c/code>\u003c/pre>\u003c/div>","exercise":"فایل .gitignore پروژه‌ات را بررسی کن و مطمئن شو .env و node_modules در آن هست."},{"title":"اولین پرتفولیو: پروفایل GitHub و README از روز اول","content":"\u003cp>کار نشان‌دادنی از رزومه‌ی خالی مهم‌تر است. از همین هفته‌ی اول یک حساب GitHub با نام حرفه‌ای (نام واقعی یا مشتق آن) بساز و عکس و توضیح کوتاه بگذار. هر پروژه‌ی کوچک را در یک مخزن جدا با \u003cb>README\u003c/b> منتشر کن: یک جمله درباره‌ی هدف، تصویر/اسکرین‌شات، نحوه‌ی اجرا و فناوری‌ها. «ریپوی ویژه‌ی پروفایل» (مخزنی هم‌نام با نام کاربری‌ات) README نمایشی صفحه‌ی اصلی تو می‌شود. نمودار فعالیت سبز را هدف نگیر؛ کیفیت و تنوع پروژه‌ها مهم‌تر است. پروژه را حتماً \u003cb>آنلاین\u003c/b> (GitHub Pages یا Netlify) بگذار تا کارفرما با یک کلیک ببیند. حتی کار ناقص با README روشن بهتر از کار کامل بی‌توضیح است.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>README.md\u003c/div>\u003cpre>\u003ccode># صفحه‌ی شخصی من\nصفحه‌ی معرفی شخصی با HTML و CSS.\n\n🔗 نمایش زنده: https://USERNAME.github.io/personal-page\n\n## فناوری‌ها\nHTML5 · CSS3 (Flexbox) · ریسپانسیو\n\n## اجرا\nفایل index.html را در مرورگر باز کن.\u003c/code>\u003c/pre>\u003c/div>","exercise":"یک مخزن برای پروژه‌ی صفحه‌ی شخصی بساز، README کوتاه بنویس و با GitHub Pages منتشرش کن."},{"title":"نقشه‌ی مسیرهای شغلی: Frontend، Backend، Full-Stack، Data و Mobile","content":"\u003cp>قبل از اینکه در انبوه فناوری‌ها گم شوی، مسیرها را بشناس. \u003cb>Frontend\u003c/b>: رابط کاربری (HTML، CSS، JS، React) و تجربه‌ی کاربر. \u003cb>Backend\u003c/b>: منطق سرور، API و دیتابیس (Node، Python، Java، C#). \u003cb>Full-Stack\u003c/b>: هر دو، مناسب استارتاپ و پروژه‌ی مستقل. \u003cb>Mobile\u003c/b>: اپ اندروید/iOS یا React Native. \u003cb>Data/AI\u003c/b>: تحلیل داده، یادگیری ماشین، پایتون و آمار. \u003cb>DevOps\u003c/b>: استقرار، زیرساخت و CI/CD. \u003cb>Security\u003c/b>: امنیت و تست نفوذ. \u003cb>Game/Graphics\u003c/b>: C++/C#/Three.js. راهنمای انتخاب: به چه کاری لذت می‌بری (دیدنی‌ساختن، حل منطق، کار با داده)؟ شروع امن‌ترین مسیر: HTML/CSS/JS و بعد انتخاب. مهارت‌های مشترک همه‌ی مسیرها: Git، ترمینال، دیتابیس پایه، شبکه و حل مسئله.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>نقشه‌ها\u003c/div>\u003cpre>\u003ccode>Frontend:    HTML → CSS → JavaScript → React → TypeScript → تست\nBackend:     یک زبان (Python/Node) → HTTP/REST → SQL → احراز هویت → Docker\nData/AI:     Python → NumPy/Pandas → آمار → scikit-learn → پروژه‌ی واقعی\nMobile:      JavaScript → React → React Native → انتشار در استورها\u003c/code>\u003c/pre>\u003c/div>","exercise":"دو مسیر که بیشتر شبیه علاقه‌ات است انتخاب کن و برای هرکدام ۳ مهارت اول را بنویس."},{"title":"اشتباهات رایج مبتدی‌ها و چطور از آن‌ها بپرهیزیم","content":"\u003cp>الگوهای تکراری که سرعت یادگیری را می‌کشند: ۱) \u003cb>کپی‌کردن بدون فهمیدن\u003c/b>؛ هر کد کپی‌شده را خط‌به‌خط توضیح بده، اگر نتوانستی هنوز نفهمیده‌ای. ۲) \u003cb>پرش بین ابزارها\u003c/b>: هر هفته یک فریم‌ورک جدید؛ اول پایه (HTML/CSS/JS) را محکم کن. ۳) \u003cb>ترس از خطا\u003c/b> و حذف همه چیز؛ پیام خطا را بخوان. ۴) \u003cb>نوشتن همه‌چیز در یک فایل\u003c/b> و نام‌های مبهم مثل \u003ccode>a\u003c/code>، \u003ccode>temp2\u003c/code>؛ نام معنادار بنویس. ۵) \u003cb>نداشتن Git\u003c/b>؛ از روز اول commit کن. ۶) \u003cb>مقایسه با دیگران\u003c/b>؛ مسیر هر کس متفاوت است. ۷) \u003cb>پرفکشنیسم\u003c/b>: اول کار کند، بعد زیبا و بهینه شود. ۸) \u003cb>تنهایی\u003c/b>: در انجمن، دیسکورد یا گروه مطالعه شرکت کن و کد دیگران را بخوان. ۹) \u003cb>نادیده‌گرفتن تمرین\u003c/b>. هر کدام را یک‌بار علامت بزن که در این ماه مرتکب شدی.\u003c/p>","exercise":"از لیست بالا دو مورد که بیشتر مرتکب می‌شوی را انتخاب کن و یک عادت جایگزین برای هرکدام بنویس."},{"title":"چک‌لیست پایان بخش آماده‌سازی: آیا آماده‌ای شروع کنی؟","content":"\u003cp>قبل از ورود به HTML و CSS، این چک‌لیست را صادقانه علامت بزن. اگر موردی را نمی‌توانی انجام بدهی، به درس مربوطه برگرد. \u003cb>ابزار:\u003c/b> VS Code نصب و Live Server کار می‌کند؛ مرورگر با DevTools آشنا هستی؛ Git نصب است و git --version جواب می‌دهد؛ حساب GitHub داری و ورود دومرحله‌ای فعال است. \u003cb>مهارت:\u003c/b> می‌توانی در ترمینال بین پوشه‌ها بروی (cd، ls/dir، mkdir)؛ می‌توانی پیام خطا را بخوانی و نوع، پیام و محل را پیدا کنی؛ می‌توانی یک سؤال پنج‌جزئی بپرسی. \u003cb>عادت:\u003c/b> برنامه‌ی ۴۵ دقیقه‌ای روزانه داری. اگر همه‌ی ردیف‌ها تیک خورد آماده‌ای؛ لازم نیست «کامل» باشی، لازم است شروع کنی.\u003c/p>\u003cdiv class='code-block'>\u003cdiv class='cb-head'>چک‌لیست\u003c/div>\u003cpre>\u003ccode>[ ] VS Code + Live Server\n[ ] DevTools: Elements / Console / Network\n[ ] git --version  و حساب GitHub با 2FA\n[ ] cd / ls / mkdir در ترمینال\n[ ] خواندن خطا: نوع + پیام + محل\n[ ] برنامه‌ی ۴۵ دقیقه‌ی روزانه\nتاریخ شروع HTML: ____\u003c/code>\u003c/pre>\u003c/div>","exercise":"چک‌لیست را در یک فایل بنویس، تیک بزن و تاریخ شروع دوره‌ی HTML را در آن ثبت کن."}],"quiz":[{"q":"برای باز کردن Browser DevTools معمولاً چه کلیدی رو می‌زنیم؟","options":["Ctrl+S","F12","Alt+F4","Ctrl+P"],"answer":1,"explain":"F12 (یا راست‌کلیک → Inspect) ابزار توسعه‌دهندهٔ مرورگر رو باز می‌کنه."},{"q":"Git اصلی‌ترین کاربردش چیست؟","options":["اجرای کد جاوااسکریپت","نگه‌داری تاریخچهٔ تغییرات کد","طراحی رابط کاربری","دیتابیس محلی"],"answer":1,"explain":"Git به شما اجازه می‌ده نسخه‌های مختلف کدتون رو ردیابی و در صورت نیاز بهشون برگردید."},{"q":"وقتی کد خطا می‌ده، اولین قدم منطقی چیست؟","options":["کل کد رو پاک کنی و از اول بنویسی","پیام خطا توی Console رو کامل بخونی","صبر کنی خودش درست بشه","سیستم رو ری‌استارت کنی"],"answer":1,"explain":"پیام خطا معمولاً مستقیماً می‌گه مشکل کجاست — نادیده‌گرفتنش وقت بیشتری تلف می‌کنه."},{"q":"rm چه می‌کند؟","options":["فایل را حذف می‌کند و معمولاً برگشت ندارد","فایل می‌سازد","فهرست می‌دهد","پوشه عوض می‌کند"],"answer":0,"explain":"با احتیاط استفاده کن."},{"q":"تله‌ی «جهنم آموزش» چیست؟","options":["تماشای آموزش بدون تمرین دستی کافی","سختی بودن زبان‌ها","نصب نکردن ویرایشگر","کند بودن اینترنت"],"answer":0,"explain":"برنامه‌نویسی مهارتی است و با نوشتن کد یاد گرفته می‌شود."},{"q":"اگر کلید API روی GitHub عمومی منتشر شد اولین کار چیست؟","options":["باطل و بازسازی کلید","پاک‌کردن commit کافی است","تغییر نام مخزن","هیچ کار"],"answer":0,"explain":"کلید در تاریخچه می‌ماند و ربات‌ها سریع آن را برمی‌دارند."},{"q":"در JSON کلیدها باید چگونه نوشته شوند؟","options":["با دابل‌کوتیشن","بدون کوتیشن","تک‌کوتیشن","مهم نیست"],"answer":0,"explain":"JSON سخت‌گیر است: دابل‌کوتیشن و بدون ویرگول آخر."},{"q":"مسیر ../img/a.png یعنی چه؟","options":["یک پوشه بالاتر، سپس پوشه‌ی img","از ریشه‌ی دیسک","همین پوشه","اینترنت"],"answer":0,"explain":"../ یعنی بازگشت به پوشه‌ی والد."}]}],"bank":[{"q":"برای باز کردن Browser DevTools معمولاً چه کلیدی رو می‌زنیم؟","options":["Ctrl+S","F12","Alt+F4","Ctrl+P"],"answer":1,"explain":"F12 (یا راست‌کلیک → Inspect) ابزار توسعه‌دهندهٔ مرورگر رو باز می‌کنه."},{"q":"Git اصلی‌ترین کاربردش چیست؟","options":["اجرای کد جاوااسکریپت","نگه‌داری تاریخچهٔ تغییرات کد","طراحی رابط کاربری","دیتابیس محلی"],"answer":1,"explain":"Git به شما اجازه می‌ده نسخه‌های مختلف کدتون رو ردیابی و در صورت نیاز بهشون برگردید."},{"q":"وقتی کد خطا می‌ده، اولین قدم منطقی چیست؟","options":["کل کد رو پاک کنی و از اول بنویسی","پیام خطا توی Console رو کامل بخونی","صبر کنی خودش درست بشه","سیستم رو ری‌استارت کنی"],"answer":1,"explain":"پیام خطا معمولاً مستقیماً می‌گه مشکل کجاست — نادیده‌گرفتنش وقت بیشتری تلف می‌کنه."},{"q":"rm چه می‌کند؟","options":["فایل را حذف می‌کند و معمولاً برگشت ندارد","فایل می‌سازد","فهرست می‌دهد","پوشه عوض می‌کند"],"answer":0,"explain":"با احتیاط استفاده کن."},{"q":"تله‌ی «جهنم آموزش» چیست؟","options":["تماشای آموزش بدون تمرین دستی کافی","سختی بودن زبان‌ها","نصب نکردن ویرایشگر","کند بودن اینترنت"],"answer":0,"explain":"برنامه‌نویسی مهارتی است و با نوشتن کد یاد گرفته می‌شود."},{"q":"اگر کلید API روی GitHub عمومی منتشر شد اولین کار چیست؟","options":["باطل و بازسازی کلید","پاک‌کردن commit کافی است","تغییر نام مخزن","هیچ کار"],"answer":0,"explain":"کلید در تاریخچه می‌ماند و ربات‌ها سریع آن را برمی‌دارند."},{"q":"در JSON کلیدها باید چگونه نوشته شوند؟","options":["با دابل‌کوتیشن","بدون کوتیشن","تک‌کوتیشن","مهم نیست"],"answer":0,"explain":"JSON سخت‌گیر است: دابل‌کوتیشن و بدون ویرگول آخر."},{"q":"مسیر ../img/a.png یعنی چه؟","options":["یک پوشه بالاتر، سپس پوشه‌ی img","از ریشه‌ی دیسک","همین پوشه","اینترنت"],"answer":0,"explain":"../ یعنی بازگشت به پوشه‌ی والد."},{"q":"VS Code چیست؟","options":["یک ویرایشگر کد","یک مرورگر","یک سیستم‌عامل","یک زبان برنامه‌نویسی"],"answer":0,"explain":"ویرایشگر محبوب و رایگان برای نوشتن کد."},{"q":"کدام دستور مسیر پوشه‌ی فعلی را در ترمینال لینوکس/مک نشان می‌دهد؟","options":["pwd","cd ..","mkdir","rm"],"answer":0,"explain":"pwd = print working directory."},{"q":"برای ساخت پوشه‌ی جدید در ترمینال از چه دستوری استفاده می‌کنیم؟","options":["mkdir","touch","cat","echo"],"answer":0,"explain":"mkdir = make directory."},{"q":"دستور git init چه می‌کند؟","options":["یک مخزن گیت جدید می‌سازد","کد را روی GitHub می‌فرستد","پروژه را اجرا می‌کند","فایل‌ها را پاک می‌کند"],"answer":0,"explain":"پوشه‌ی .git ساخته می‌شود."},{"q":"کلید F12 در مرورگر چه چیزی را باز می‌کند؟","options":["ابزارهای توسعه‌دهنده (DevTools)","تنظیمات ویندوز","صفحه‌ی اصلی","تمام‌صفحه"],"answer":0,"explain":"DevTools برای بررسی HTML/CSS/JS و خطاها."},{"q":"تب Console در DevTools برای چیست؟","options":["دیدن پیام‌ها و خطاهای جاوااسکریپت","ویرایش عکس","دانلود فایل","تغییر تم"],"answer":0,"explain":"خطاها و console.log اینجا نمایش داده می‌شود."},{"q":"فایل ورودی معمول یک سایت ساده کدام است؟","options":["index.html","readme.exe","main.png","style.zip"],"answer":0,"explain":"سرورها به‌صورت پیش‌فرض index.html را نشان می‌دهند."},{"q":"git commit چه کاری انجام می‌دهد؟","options":["یک نسخه (snapshot) از تغییرات ثبت می‌کند","پروژه را حذف می‌کند","اینترنت را قطع می‌کند","برنامه را نصب می‌کند"],"answer":0,"explain":"هر commit یک نقطه‌ی بازگشت است."},{"q":"اولین کار هنگام دیدن یک خطا چیست؟","options":["خواندن پیام خطا و شماره‌ی خط","حذف کل پروژه","نصب مجدد ویندوز","نادیده گرفتن"],"answer":0,"explain":"پیام خطا معمولاً نشانه‌ی دقیقی می‌دهد."},{"q":"GitHub چیست؟","options":["سرویس میزبانی مخزن‌های گیت","یک ویرایشگر کد","یک پایگاه‌داده","یک مرورگر"],"answer":0,"explain":"برای ذخیره و همکاری روی کد."},{"q":"پسوند فایل جاوااسکریپت چیست؟","options":[".js",".jpg",".css",".py"],"answer":0,"explain":"JavaScript = .js"},{"q":"دستور ls (یا dir در ویندوز) چه می‌کند؟","options":["فهرست فایل‌ها را نشان می‌دهد","فایل را پاک می‌کند","پوشه را کپی می‌کند","برنامه را می‌بندد"],"answer":0,"explain":"نمایش محتویات پوشه."},{"q":"Debug کردن یعنی چه؟","options":["پیدا کردن و رفع خطاهای برنامه","تمیزکردن کیس","فشرده‌سازی کد","طراحی لوگو"],"answer":0,"explain":"bug = اشکال؛ debug = رفع اشکال."}]},{"id":"uiux","name":"طراحی UI/UX","desc":"قبل از نوشتن کد، باید بدونی چرا داری این چیزو این‌شکلی طراحی می‌کنی","covers":["UI در برابر UX، Design Thinking","تئوری رنگ، Typography، Spacing/Grid","Wireframe، Mockup، Prototype","اصول Usability و Heuristics نیلسن","Design System، Figma پایه","تست کاربر (User Testing) و بازخورد"],"kind":"theory","icon":"🎯","levels":[{"lessons":[null,null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"html","name":"HTML","desc":"ساختار و اسکلت هر صفحه وب","covers":["تگ و Attribute","ساختار Document (html/head/body)","Heading, Paragraph, Link, Image, Lists","Tables, Forms, Inputها, Button, Select","Semantic HTML","Accessibility","Metadata, Open Graph","Web Components","Performance"],"kind":"web","icon":"📄","levels":[{"lessons":[{"title":"آشنایی با HTML و ساختار سند","content":"\u003cp>HTML مخفف \u003cb>HyperText Markup Language\u003c/b> است؛ زبانی برای ساخت‌دهیِ محتوای صفحات وب. هر سند HTML با \u003ccode class='inline'>&lt;!DOCTYPE html&gt;\u003c/code> شروع می‌شود که به مرورگر می‌گوید نسخهٔ HTML5 استفاده شده است.\u003c/p>\u003cp>سند شامل سه بخش اصلی است: \u003ccode class='inline'>&lt;html&gt;\u003c/code> عنصر ریشه، \u003ccode class='inline'>&lt;head&gt;\u003c/code> برای اطلاعات فراداده (عنوان صفحه، فونت‌ها، استایل‌ها) و \u003ccode class='inline'>&lt;body&gt;\u003c/code> برای محتوایی که کاربر می‌بیند.\u003c/p>\u003cp>هر عنصر HTML معمولاً یک تگ باز و یک تگ بسته دارد؛ مثلاً \u003ccode class='inline'>&lt;p&gt;متن&lt;/p&gt;\u003c/code>. بعضی تگ‌ها مثل \u003ccode class='inline'>&lt;img&gt;\u003c/code> یا \u003ccode class='inline'>&lt;br&gt;\u003c/code> تک‌تگ هستند و بسته نمی‌شوند.\u003c/p>","code":{"html":"\u003c!DOCTYPE html>\n\u003chtml lang=\"fa\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003ctitle>اولین صفحه من\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>سلام دنیا!\u003c/h1>\n  \u003cp>این اولین صفحه HTML من است.\u003c/p>\n\u003c/body>\n\u003c/html>","css":"","js":""},"exercise":"عنوان صفحه (title) را به نام خودتان تغییر دهید و یک پاراگراف دیگر دربارهٔ خودتان به body اضافه کنید."},{"title":"تگ‌های متنی، لیست‌ها، لینک و تصویر","content":"\u003cp>برای عنوان‌بندی از \u003ccode class='inline'>&lt;h1&gt;\u003c/code> تا \u003ccode class='inline'>&lt;h6&gt;\u003c/code> استفاده می‌شود (h1 مهم‌ترین). متن معمولی داخل \u003ccode class='inline'>&lt;p&gt;\u003c/code> قرار می‌گیرد.\u003c/p>\u003cp>لیست‌ها دو نوع‌اند: \u003ccode class='inline'>&lt;ul&gt;\u003c/code> برای لیست بدون‌شماره و \u003ccode class='inline'>&lt;ol&gt;\u003c/code> برای لیست شماره‌دار؛ هر آیتم داخل \u003ccode class='inline'>&lt;li&gt;\u003c/code> نوشته می‌شود.\u003c/p>\u003cp>برای لینک از \u003ccode class='inline'>&lt;a href=\"...\"&gt;\u003c/code> و برای نمایش تصویر از \u003ccode class='inline'>&lt;img src=\"...\" alt=\"...\"&gt;\u003c/code> استفاده کنید. ویژگی \u003ccode class='inline'>alt\u003c/code> برای دسترسی‌پذیری و سئو مهم است.\u003c/p>","code":{"html":"\u003ch1>لیست مهارت‌های من\u003c/h1>\n\u003cul>\n  \u003cli>HTML\u003c/li>\n  \u003cli>CSS\u003c/li>\n  \u003cli>JavaScript\u003c/li>\n\u003c/ul>\n\u003cp>برای یادگیری بیشتر به \u003ca href=\"#\">این لینک\u003c/a> سر بزنید.\u003c/p>","css":"","js":""},"exercise":"یک لیست شماره‌دار (ol) از سه هدف یادگیری خودتان بسازید و یک تصویر دلخواه با alt مناسب اضافه کنید."},{"title":"لینک‌ها: مسیر مطلق در برابر نسبی","content":"\u003cp>مقدار \u003ccode class='inline'>href\u003c/code> می‌تواند \u003cb>مطلق (Absolute)\u003c/b> باشد — آدرس کامل مثل \u003ccode class='inline'>https://example.com/about\u003c/code> — یا \u003cb>نسبی (Relative)\u003c/b> — فقط مسیر داخل همان سایت، مثل \u003ccode class='inline'>about.html\u003c/code> یا \u003ccode class='inline'>../images/logo.png\u003c/code>.\u003c/p>\u003cp>برای لینک‌دهی بین صفحات همان سایت همیشه از مسیر نسبی استفاده کنید؛ این‌طوری اگر دامنه عوض شود، لینک‌ها هنوز کار می‌کنند. \u003ccode class='inline'>target=\"_blank\"\u003c/code> لینک را در تب جدید باز می‌کند.\u003c/p>","code":{"html":"\u003ca href=\"https://developer.mozilla.org\" target=\"_blank\">مستندات MDN (تب جدید)\u003c/a>\n\u003cbr>\n\u003ca href=\"about.html\">صفحهٔ دربارهٔ ما (همین سایت)\u003c/a>\n\u003cbr>\n\u003ca href=\"#top\">برو بالای صفحه\u003c/a>","css":"","js":""},"exercise":"سه لینک بساز: یکی مطلق به یک سایت خارجی با target=\"_blank\"، یکی نسبی به یک فایل فرضی contact.html، و یکی لینک داخلی به یک بخش از همین صفحه با #."},{"title":"تصاویر: فرمت‌ها، Alt و بهینه‌سازی پایه","content":"\u003cp>فرمت‌های رایج تصویر: \u003cb>JPG\u003c/b> برای عکس (فشرده ولی کیفیت کمی افت می‌کند)، \u003cb>PNG\u003c/b> برای تصاویر با پس‌زمینهٔ شفاف، \u003cb>SVG\u003c/b> برای آیکون/لوگو (برداری، در هر اندازه‌ای تار نمی‌شود)، و \u003cb>WebP\u003c/b> که جدیدتر و معمولاً سبک‌تر از JPG/PNG است.\u003c/p>\u003cp>متن \u003ccode class='inline'>alt\u003c/code> باید توصیف واقعی تصویر باشد، نه خالی گذاشتن یا تکرار کلمهٔ کلیدی بی‌ربط — این هم به دسترسی‌پذیری کمک می‌کند هم به سئو. ویژگی‌های \u003ccode class='inline'>width\u003c/code> و \u003ccode class='inline'>height\u003c/code> از «پرش صفحه» (Layout Shift) هنگام بارگذاری تصویر جلوگیری می‌کنند.\u003c/p>","code":{"html":"\u003cimg src=\"https://via.placeholder.com/300x150\" alt=\"نمودار فروش فصلی شرکت\" width=\"300\" height=\"150\">","css":"","js":""},"exercise":"یک تگ img با alt توصیفی واقعی (نه فقط 'عکس') و width/height مشخص بنویس؛ توضیح بده width/height چطور از پرش صفحه جلوگیری می‌کنه."},{"title":"Comments و خوانا نوشتن HTML","content":"\u003cp>کامنت در HTML با \u003ccode class='inline'>&lt;!-- متن --&gt;\u003c/code> نوشته می‌شود و در صفحهٔ نهایی نمایش داده نمی‌شود؛ برای یادداشت‌گذاری برای خودتان یا هم‌تیمی‌ها مفید است.\u003c/p>\u003cp>خوانایی کد هم مهم است: تورفتگی (indentation) منظم برای تگ‌های تودرتو، اسم‌گذاری معنادار برای id/class، و جدانگه‌داشتن بخش‌های منطقی صفحه با کامنت — این‌ها باعث می‌شود بعد از چند ماه هم بتوانید کد خودتان را بفهمید.\u003c/p>","code":{"html":"\u003c!-- بخش هدر سایت -->\n\u003cheader>\n  \u003ch1>وبلاگ من\u003c/h1>\n\u003c/header>\n\n\u003c!-- TODO: بخش نظرات رو بعداً اضافه کن -->\n\u003cmain>\n  \u003cp>محتوای اصلی...\u003c/p>\n\u003c/main>","css":"","js":""},"exercise":"یک صفحهٔ ساده با ۳ بخش (header, main, footer) بساز و قبل از هر بخش یک کامنت توضیحی بنویس که بگه اون بخش چیه."},{"title":"Div و Span: کانتینرهای عمومی","content":"\u003cp>\u003ccode class='inline'>&lt;div&gt;\u003c/code> یک کانتینر عمومی \u003cb>بلوکی\u003c/b> است (خط جدید ایجاد می‌کند) و برای گروه‌بندی بخش‌های بزرگ‌تر استفاده می‌شود، وقتی هیچ تگ سمانتیک مناسب‌تری (مثل section یا article) وجود ندارد. \u003ccode class='inline'>&lt;span&gt;\u003c/code> نسخهٔ \u003cb>درون‌خطی (inline)\u003c/b> همان ایده است — برای استایل‌دادن به یک تکه کوچک از متن، بدون شکستن خط.\u003c/p>\u003cp>\u003cb>قانون کلی:\u003c/b> همیشه اول به دنبال تگ معنادار (header، nav، p، strong و...) باش؛ div و span را وقتی استفاده کن که واقعاً معنای خاصی برای آن بخش وجود ندارد و فقط برای استایل‌دهی گروه‌بندی می‌کنی.\u003c/p>","code":{"html":"\u003cdiv class=\"card\">\n  \u003cp>این یک \u003cspan style=\"color:red\">کلمهٔ قرمز\u003c/span> وسط متنه.\u003c/p>\n\u003c/div>","css":"","js":""},"exercise":"یک div بساز که داخلش دو تا span با رنگ‌های متفاوت باشه، هرکدوم یک کلمه از یک جمله رو رنگی کنه."},{"title":"Blockquote، Hr و Pre","content":"\u003cp>\u003ccode class='inline'>&lt;blockquote&gt;\u003c/code> برای نقل‌قول از منبع دیگر است (مرورگرها معمولاً آن را با تورفتگی نشان می‌دهند). \u003ccode class='inline'>&lt;hr&gt;\u003c/code> یک خط افقی برای جداکردن موضوعی بخش‌ها رسم می‌کند (نه فقط تزئین). \u003ccode class='inline'>&lt;pre&gt;\u003c/code> متن را دقیقاً همان‌طور که تایپ شده (با فاصله‌ها و خط‌های جدید) نمایش می‌دهد — عالی برای نمایش کد.\u003c/p>","code":{"html":"\u003cblockquote>\n  \u003cp>یادگیری هیچ‌وقت متوقف نمی‌شود.\u003c/p>\n\u003c/blockquote>\n\u003chr>\n\u003cpre>\nfunction hello() {\n    console.log(\"سلام\");\n}\n\u003c/pre>","css":"","js":""},"exercise":"یک نقل‌قول از یک شخصیت مورد علاقه‌ات با blockquote بنویس، بعدش یک hr بذار، بعد یک تکه کد نمونه با pre نمایش بده."},{"title":"تاکید متنی: strong، em، mark، small، sub/sup","content":"\u003cp>\u003ccode class='inline'>&lt;strong&gt;\u003c/code> اهمیت معنایی بالا (معمولاً بولد) و \u003ccode class='inline'>&lt;em&gt;\u003c/code> تاکید معنایی (معمولاً ایتالیک) نشان می‌دهند — این‌ها فقط ظاهری نیستند، به screen readerها هم معنا می‌رسانند (برخلاف صرفاً استایل‌دادن با CSS). \u003ccode class='inline'>&lt;mark&gt;\u003c/code> متن را هایلایت می‌کند (مثل نتیجهٔ جست‌وجو)، \u003ccode class='inline'>&lt;small&gt;\u003c/code> برای متن حاشیه‌ای/فرعی است، و \u003ccode class='inline'>&lt;sub&gt;\u003c/code>/\u003ccode class='inline'>&lt;sup&gt;\u003c/code> برای زیرنویس و بالانویس (مثل H\u003csub>2\u003c/sub>O یا x\u003csup>2\u003c/sup>) به کار می‌روند.\u003c/p>","code":{"html":"\u003cp>این \u003cstrong>خیلی مهمه\u003c/strong> که یادت بمونه.\u003c/p>\n\u003cp>این کلمه \u003cem>واقعاً\u003c/em> تاکید داره.\u003c/p>\n\u003cp>نتیجهٔ جست‌وجو: \u003cmark>HTML\u003c/mark> یک زبان نشانه‌گذاری است.\u003c/p>\n\u003cp>\u003csmall>© همهٔ حقوق محفوظ است\u003c/small>\u003c/p>\n\u003cp>فرمول آب: H\u003csub>2\u003c/sub>O\u003c/p>","css":"","js":""},"exercise":"یک پاراگراف بنویس که توش از strong، em و mark هرکدوم حداقل یک‌بار استفاده شده باشه، و یک فرمول شیمیایی دیگه با sub بنویس."},{"title":"تمرین ترکیبی: صفحهٔ بیوگرافی شخصی","content":"\u003cp>وقتشه چیزهایی که تا اینجا یاد گرفتی رو با هم ترکیب کنی: heading، paragraph، لیست، لینک، تصویر و کامنت — همه در یک صفحه.\u003c/p>","code":{"html":"\u003c!-- این‌جا خودت شروع کن؛ نمونهٔ زیر یک اسکلت پیشنهادیه -->\n\u003ch1>نام من\u003c/h1>\n\u003cimg src=\"https://via.placeholder.com/120\" alt=\"عکس پروفایل نام من\" width=\"120\" height=\"120\">\n\u003cp>یک پاراگراف کوتاه دربارهٔ خودت...\u003c/p>\n\u003ch2>علایق من\u003c/h2>\n\u003cul>\n  \u003cli>...\u003c/li>\n\u003c/ul>\n\u003ca href=\"#\">لینک به شبکهٔ اجتماعی من\u003c/a>","css":"","js":""},"exercise":"صفحهٔ بیوگرافی خودت رو کامل کن: حداقل ۱ heading، ۲ پاراگراف، ۱ لیست، ۱ لینک، ۱ تصویر با alt درست، و ۱ کامنت توضیحی."}],"quiz":[{"q":"کدام بخش سند HTML محتوای قابل مشاهده برای کاربر را در بر دارد؟","options":["head","body","title","meta"],"answer":1,"explain":"محتوای قابل مشاهده داخل body قرار می‌گیرد؛ head مربوط به فراداده است."},{"q":"کدام تگ برای ساخت لیست بدون شماره استفاده می‌شود؟","options":["\u003col>","\u003cli>","\u003cul>","\u003clist>"],"answer":2,"explain":"ul یعنی unordered list؛ هر آیتم آن داخل li نوشته می‌شود."},{"q":"ویژگی alt در تگ img چه کاربردی دارد؟","options":["تغییر رنگ تصویر","توضیح جایگزین برای دسترسی‌پذیری و سئو","تعیین اندازه تصویر","لینک کردن تصویر"],"answer":1,"explain":"alt متنی جایگزین است که هنگام نمایش‌ندادن تصویر یا برای screen readerها خوانده می‌شود."},{"q":"لینک نسبی (Relative) نسبت به مطلق (Absolute) چه مزیتی دارد؟","options":["همیشه سریع‌تر بارگذاری می‌شود","اگر دامنهٔ سایت عوض شود، همچنان کار می‌کند","فقط برای تصاویر است","نیازی به href ندارد"],"answer":1,"explain":"مسیر نسبی وابسته به دامنه نیست، فقط ساختار داخلی پروژه را دنبال می‌کند."},{"q":"مشخص‌کردن width و height روی تگ img چه فایده‌ای دارد؟","options":["تصویر را رنگی می‌کند","از پرش ناگهانی چیدمان صفحه (Layout Shift) هنگام بارگذاری جلوگیری می‌کند","حجم تصویر را صفر می‌کند","alt را غیرضروری می‌کند"],"answer":1,"explain":"مرورگر از قبل فضای تصویر را رزرو می‌کند و صفحه هنگام لود تصویر نمی‌پرد."}],"challenge":{"task":"یک صفحهٔ 'دربارهٔ من' کامل بساز که شامل این‌ها باشه: یک h1 با اسمت، یک تصویر پروفایل با alt درست و width/height، دو پاراگراف (یکی دربارهٔ خودت، یکی دربارهٔ علایقت)، یک لیست از مهارت‌ها، یک لینک به یه سایت خارجی که توی تب جدید باز بشه، و حداقل دو تا کامنت توضیحی. هیچ CSS لازم نیست.","hint1":"اول با کامنت‌ها اسکلت صفحه رو مشخص کن (مثلاً \u003c!-- بخش معرفی -->)، بعد داخل هر بخش تگ‌های مناسب رو اضافه کن.","hint2":"برای لینک تب‌جدید یادت نره target=\"_blank\" بذاری. برای تصویر، حتی اگه عکس واقعی نداری از یه placeholder مثل via.placeholder.com استفاده کن.","solution":"\u003c!-- بخش معرفی -->\n\u003ch1>اسم من\u003c/h1>\n\u003cimg src=\"https://via.placeholder.com/150\" alt=\"عکس پروفایل اسم من\" width=\"150\" height=\"150\">\n\u003cp>یک پاراگراف دربارهٔ خودم...\u003c/p>\n\u003cp>یک پاراگراف دربارهٔ علایقم...\u003c/p>\n\n\u003c!-- بخش مهارت‌ها -->\n\u003ch2>مهارت‌ها\u003c/h2>\n\u003cul>\n  \u003cli>HTML\u003c/li>\n  \u003cli>CSS\u003c/li>\n\u003c/ul>\n\n\u003ca href=\"https://github.com\" target=\"_blank\">پروفایل گیت‌هاب من\u003c/a>"}},{"lessons":[{"title":"جدول‌ها و فرم‌ها","content":"\u003cp>جدول‌ها با \u003ccode class='inline'>&lt;table&gt;\u003c/code> ساخته می‌شوند؛ هر ردیف \u003ccode class='inline'>&lt;tr&gt;\u003c/code>، سلول سرستون \u003ccode class='inline'>&lt;th&gt;\u003c/code> و سلول عادی \u003ccode class='inline'>&lt;td&gt;\u003c/code> است.\u003c/p>\u003cp>فرم‌ها با \u003ccode class='inline'>&lt;form&gt;\u003c/code> ساخته می‌شوند و شامل ورودی‌هایی مثل \u003ccode class='inline'>&lt;input type=\"text\"&gt;\u003c/code>، \u003ccode class='inline'>&lt;input type=\"email\"&gt;\u003c/code>، \u003ccode class='inline'>&lt;textarea&gt;\u003c/code> و \u003ccode class='inline'>&lt;button&gt;\u003c/code> هستند. ویژگی \u003ccode class='inline'>type\u003c/code> نوع ورودی را تعیین می‌کند.\u003c/p>\u003cp>هر ورودی باید یک \u003ccode class='inline'>&lt;label&gt;\u003c/code> مرتبط داشته باشد تا هم خوانایی بهتر شود هم دسترسی‌پذیری بالا برود.\u003c/p>","code":{"html":"\u003cform>\n  \u003clabel for=\"name\">نام:\u003c/label>\n  \u003cinput id=\"name\" type=\"text\" placeholder=\"نام شما\">\n  \u003cbr>\u003cbr>\n  \u003clabel for=\"email\">ایمیل:\u003c/label>\n  \u003cinput id=\"email\" type=\"email\">\n  \u003cbr>\u003cbr>\n  \u003cbutton type=\"submit\">ارسال\u003c/button>\n\u003c/form>","css":"","js":""},"exercise":"یک جدول ۳ ستونه (نام، سن، شهر) با دو ردیف داده بسازید و یک فرم ساده تماس با فیلد پیام (textarea) اضافه کنید."},{"title":"تگ‌های سمانتیک (Semantic HTML)","content":"\u003cp>تگ‌های سمانتیک به مرورگر و موتورهای جستجو معنای بخش‌های صفحه را می‌گویند: \u003ccode class='inline'>&lt;header&gt;\u003c/code>، \u003ccode class='inline'>&lt;nav&gt;\u003c/code>، \u003ccode class='inline'>&lt;main&gt;\u003c/code>، \u003ccode class='inline'>&lt;section&gt;\u003c/code>، \u003ccode class='inline'>&lt;article&gt;\u003c/code>، \u003ccode class='inline'>&lt;aside&gt;\u003c/code> و \u003ccode class='inline'>&lt;footer&gt;\u003c/code>.\u003c/p>\u003cp>استفاده از این تگ‌ها به‌جای \u003ccode class='inline'>&lt;div&gt;\u003c/code> ساده باعث بهبود سئو و دسترسی‌پذیری می‌شود، چون ساختار صفحه برای ابزارها و ربات‌ها واضح‌تر است.\u003c/p>","code":{"html":"\u003cheader>\u003ch1>وبلاگ من\u003c/h1>\u003c/header>\n\u003cnav>\u003ca href=\"#\">خانه\u003c/a> | \u003ca href=\"#\">مقالات\u003c/a>\u003c/nav>\n\u003cmain>\n  \u003carticle>\n    \u003ch2>اولین پست\u003c/h2>\n    \u003cp>متن پست...\u003c/p>\n  \u003c/article>\n\u003c/main>\n\u003cfooter>\u003cp>© ۱۴۰۴\u003c/p>\u003c/footer>","css":"","js":""},"exercise":"صفحهٔ لیست تمرین قبلی را با header، nav، main و footer سمانتیک بازنویسی کنید."},{"title":"Inputهای پیشرفته‌تر: email، number، date، checkbox، radio","content":"\u003cp>ویژگی \u003ccode class='inline'>type\u003c/code> روی input رفتار و کیبورد مناسب (به‌خصوص در موبایل) رو تغییر می‌ده: \u003ccode class='inline'>email\u003c/code> فرمت ایمیل رو چک می‌کنه، \u003ccode class='inline'>number\u003c/code> فقط عدد قبول می‌کنه، \u003ccode class='inline'>date\u003c/code> یک تقویم نشون می‌ده. \u003ccode class='inline'>checkbox\u003c/code> برای انتخاب چندتایی و \u003ccode class='inline'>radio\u003c/code> (با name مشترک) برای انتخاب یکی از چند گزینه استفاده می‌شه.\u003c/p>","code":{"html":"\u003clabel>ایمیل: \u003cinput type=\"email\" required>\u003c/label>\u003cbr>\u003cbr>\n\u003clabel>سن: \u003cinput type=\"number\" min=\"0\" max=\"120\">\u003c/label>\u003cbr>\u003cbr>\n\u003clabel>تاریخ تولد: \u003cinput type=\"date\">\u003c/label>\u003cbr>\u003cbr>\n\u003cp>علاقه‌مندی‌ها:\u003c/p>\n\u003clabel>\u003cinput type=\"checkbox\"> کتاب\u003c/label>\n\u003clabel>\u003cinput type=\"checkbox\"> ورزش\u003c/label>\u003cbr>\u003cbr>\n\u003cp>جنسیت:\u003c/p>\n\u003clabel>\u003cinput type=\"radio\" name=\"gender\"> مرد\u003c/label>\n\u003clabel>\u003cinput type=\"radio\" name=\"gender\"> زن\u003c/label>","css":"","js":""},"exercise":"یک فرم نظرسنجی بساز با یک input از نوع number (برای سن)، دو checkbox (علاقه‌مندی) و دو radio با یک name مشترک (برای یک سؤال بله/خیر)."},{"title":"Select و Textarea","content":"\u003cp>\u003ccode class='inline'>&lt;select&gt;\u003c/code> یک منوی کشویی می‌سازه؛ هر گزینه داخل \u003ccode class='inline'>&lt;option&gt;\u003c/code> نوشته می‌شه. \u003ccode class='inline'>&lt;textarea&gt;\u003c/code> برای متن چندخطی (مثل پیام تماس) استفاده می‌شه — برخلاف input، تگ بسته داره.\u003c/p>","code":{"html":"\u003clabel for=\"city\">شهر:\u003c/label>\n\u003cselect id=\"city\">\n  \u003coption value=\"thr\">تهران\u003c/option>\n  \u003coption value=\"isf\">اصفهان\u003c/option>\n  \u003coption value=\"shz\">شیراز\u003c/option>\n\u003c/select>\n\u003cbr>\u003cbr>\n\u003clabel for=\"msg\">پیام:\u003c/label>\u003cbr>\n\u003ctextarea id=\"msg\" rows=\"4\" cols=\"30\" placeholder=\"پیامت رو بنویس...\">\u003c/textarea>","css":"","js":""},"exercise":"یک select با حداقل ۴ گزینهٔ شهر و یک textarea با placeholder مناسب برای فرم تماس بساز."},{"title":"Audio، Video و iframe","content":"\u003cp>\u003ccode class='inline'>&lt;audio controls&gt;\u003c/code> و \u003ccode class='inline'>&lt;video controls&gt;\u003c/code> پخش‌کنندهٔ صدا/ویدیوی داخلی مرورگر رو نشون می‌دن؛ ویژگی \u003ccode class='inline'>controls\u003c/code> دکمه‌های پخش/توقف رو اضافه می‌کنه. \u003ccode class='inline'>&lt;iframe&gt;\u003c/code> یک صفحهٔ کامل دیگه (مثلاً یه نقشه یا ویدیوی یوتیوب) رو داخل صفحهٔ خودتون embed می‌کنه.\u003c/p>","code":{"html":"\u003cvideo controls width=\"280\">\n  \u003csource src=\"movie.mp4\" type=\"video/mp4\">\n  مرورگر شما از ویدیو پشتیبانی نمی‌کند.\n\u003c/video>\n\u003cbr>\u003cbr>\n\u003ciframe width=\"280\" height=\"160\" src=\"https://www.youtube.com/embed/dQw4w9WgXcQ\" title=\"ویدیوی نمونه\">\u003c/iframe>","css":"","js":""},"exercise":"توضیح بده چه زمانی باید از video استفاده کنی (فایل خودت) و چه زمانی از iframe (محتوای یک سرویس دیگه مثل یوتیوب یا گوگل‌مپ)."},{"title":"اعتبارسنجی فرم با HTML خالص","content":"\u003cp>پیش از نوشتن حتی یک خط جاوااسکریپت، HTML خودش ابزار اعتبارسنجی داره: \u003ccode class='inline'>required\u003c/code> فیلد رو اجباری می‌کنه، \u003ccode class='inline'>minlength\u003c/code>/\u003ccode class='inline'>maxlength\u003c/code> طول متن رو محدود می‌کنه، \u003ccode class='inline'>pattern\u003c/code> یک قالب مشخص (با regex) رو اجباری می‌کنه، و \u003ccode class='inline'>min\u003c/code>/\u003ccode class='inline'>max\u003c/code> برای اعداد بازه تعیین می‌کنه. مرورگر خودش قبل از ارسال فرم، این‌ها رو چک و پیام خطای مناسب نشون می‌ده.\u003c/p>","code":{"html":"\u003cform>\n  \u003clabel>نام کاربری (فقط حروف انگلیسی، حداقل ۳ کاراکتر):\u003c/label>\n  \u003cinput type=\"text\" required minlength=\"3\" pattern=\"[A-Za-z]+\">\n  \u003cbr>\u003cbr>\n  \u003clabel>کد پستی (۵ رقم):\u003c/label>\n  \u003cinput type=\"text\" pattern=\"[0-9]{5}\" required>\n  \u003cbr>\u003cbr>\n  \u003cbutton type=\"submit\">ثبت‌نام\u003c/button>\n\u003c/form>","css":"","js":""},"exercise":"یک فرم ثبت‌نام بساز با: نام (required)، سن (number با min=18)، و رمز عبور (minlength=8) — همه با اعتبارسنجی خالص HTML، بدون جاوااسکریپت."},{"title":"Fieldset و Legend: گروه‌بندی معنادار فیلدها","content":"\u003cp>\u003ccode class='inline'>&lt;fieldset&gt;\u003c/code> چند ورودی مرتبط را در یک گروه بصری/معنایی قرار می‌دهد (مثلاً «اطلاعات پرداخت»)؛ \u003ccode class='inline'>&lt;legend&gt;\u003c/code> عنوان آن گروه را مشخص می‌کند. این برای فرم‌های بلند خیلی به خوانایی و دسترسی‌پذیری کمک می‌کند.\u003c/p>","code":{"html":"\u003cform>\n  \u003cfieldset>\n    \u003clegend>اطلاعات شخصی\u003c/legend>\n    \u003clabel>نام: \u003cinput type=\"text\">\u003c/label>\u003cbr>\n    \u003clabel>سن: \u003cinput type=\"number\">\u003c/label>\n  \u003c/fieldset>\n  \u003cfieldset>\n    \u003clegend>اطلاعات تماس\u003c/legend>\n    \u003clabel>ایمیل: \u003cinput type=\"email\">\u003c/label>\n  \u003c/fieldset>\n\u003c/form>","css":"","js":""},"exercise":"فرم ثبت‌نام قبلی رو با دوتا fieldset جدا کن: یکی «اطلاعات شخصی» و یکی «امنیت حساب» (شامل رمز عبور)."},{"title":"Details و Summary: آکاردئون بدون جاوااسکریپت","content":"\u003cp>\u003ccode class='inline'>&lt;details&gt;\u003c/code> یک بخش قابل باز/بسته‌شدن می‌سازد که کاربر با کلیک روی \u003ccode class='inline'>&lt;summary&gt;\u003c/code> (عنوان همیشه‌قابل‌مشاهده) آن را باز یا بسته می‌کند — کاملاً بومی مرورگر، بدون نیاز به هیچ جاوااسکریپتی. عالی برای بخش سؤالات متداول (FAQ).\u003c/p>","code":{"html":"\u003cdetails>\n  \u003csummary>این دوره چقدر طول می‌کشد؟\u003c/summary>\n  \u003cp>بستگی به سرعت یادگیری خودت داره؛ بین چند هفته تا چند ماه.\u003c/p>\n\u003c/details>\n\u003cdetails open>\n  \u003csummary>این یکی از اول بازه (open)\u003c/summary>\n  \u003cp>چون attribute مقدار open داره.\u003c/p>\n\u003c/details>","css":"","js":""},"exercise":"سه تا details/summary برای یک بخش FAQ بساز (سه سؤال متفاوت با جوابشون)."},{"title":"Datalist، Progress و Meter","content":"\u003cp>\u003ccode class='inline'>&lt;datalist&gt;\u003c/code> به یک input پیشنهاد خودکار (autocomplete) می‌دهد — کاربر می‌تواند تایپ کند یا از لیست انتخاب کند. \u003ccode class='inline'>&lt;progress&gt;\u003c/code> پیشرفت یک کار را نشان می‌دهد (مثل درصد آپلود فایل)، و \u003ccode class='inline'>&lt;meter&gt;\u003c/code> یک مقدار را در یک بازهٔ مشخص (مثلاً امتیاز یا ظرفیت باتری) نشان می‌دهد.\u003c/p>","code":{"html":"\u003clabel>شهر:\u003c/label>\n\u003cinput list=\"cities\">\n\u003cdatalist id=\"cities\">\n  \u003coption value=\"تهران\">\n  \u003coption value=\"اصفهان\">\n  \u003coption value=\"شیراز\">\n\u003c/datalist>\n\u003cbr>\u003cbr>\n\u003clabel>پیشرفت آپلود:\u003c/label>\n\u003cprogress value=\"70\" max=\"100\">\u003c/progress>\n\u003cbr>\u003cbr>\n\u003clabel>امتیاز:\u003c/label>\n\u003cmeter value=\"8\" min=\"0\" max=\"10\">\u003c/meter>","css":"","js":""},"exercise":"یک input با datalist برای انتخاب زبان برنامه‌نویسی (حداقل ۴ گزینه) بساز، به‌همراه یک progress که ۴۵٪ پر شده باشه."}],"quiz":[{"q":"هر ردیف در جدول HTML با کدام تگ ساخته می‌شود؟","options":["\u003ctd>","\u003crow>","\u003ctr>","\u003cth>"],"answer":2,"explain":"tr مخفف table row است."},{"q":"کدام تگ برای ناوبری اصلی سایت مناسب‌تر است؟","options":["\u003cdiv class=\"nav\">","\u003cnav>","\u003csection>","\u003caside>"],"answer":1,"explain":"nav یک تگ سمانتیک اختصاصی برای منوهای ناوبری است."},{"q":"چرا استفاده از تگ‌های سمانتیک به سئو کمک می‌کند؟","options":["سرعت سایت را زیاد می‌کنند","ساختار محتوا را برای موتور جستجو قابل‌فهم‌تر می‌کنند","رنگ صفحه را بهتر می‌کنند","حجم فایل را کم می‌کنند"],"answer":1,"explain":"موتورهای جستجو با تگ‌های معنادار بهتر می‌فهمند کدام بخش چه نقشی دارد."},{"q":"برای انتخاب چند گزینه هم‌زمان (نه فقط یکی) از کدام نوع input استفاده می‌شود؟","options":["radio","checkbox","select","date"],"answer":1,"explain":"checkbox اجازهٔ انتخاب چندتایی می‌دهد؛ radio فقط یکی از گزینه‌های هم‌نام را قبول می‌کند."},{"q":"ویژگی required روی یک input چه کاری می‌کند؟","options":["فیلد را غیرفعال می‌کند","مرورگر قبل از ارسال فرم، پرشدن آن فیلد را اجباری می‌کند","نوع فیلد را تغییر می‌دهد","استایل فیلد را عوض می‌کند"],"answer":1,"explain":"required یکی از ابزارهای اعتبارسنجی بومی HTML است، بدون نیاز به جاوااسکریپت."}],"challenge":{"task":"یک فرم ثبت‌نام رویداد بساز که شامل: نام (text, required)، ایمیل (email, required)، سن (number, min=12، max=100)، select برای انتخاب شهر (حداقل ۴ گزینه)، دو checkbox برای علاقه‌مندی، و textarea برای توضیحات اضافه باشه. همه چیز باید با اعتبارسنجی خالص HTML کار کنه.","hint1":"هر ورودی رو با یک label مرتبط (for/id) شروع کن. برای اعتبارسنجی، فقط کافیه attributeهای required/min/max/pattern رو درست بذاری، جاوااسکریپت لازم نیست.","hint2":"برای select، هر گزینه یک option جداست با یک value منحصربه‌فرد. برای دوتا checkbox جدا (نه radio)، هرکدوم name جدا داشته باشن چون هردو می‌تونن انتخاب بشن.","solution":"\u003cform>\n  \u003clabel for=\"name\">نام:\u003c/label>\n  \u003cinput id=\"name\" type=\"text\" required>\n\n  \u003clabel for=\"email\">ایمیل:\u003c/label>\n  \u003cinput id=\"email\" type=\"email\" required>\n\n  \u003clabel for=\"age\">سن:\u003c/label>\n  \u003cinput id=\"age\" type=\"number\" min=\"12\" max=\"100\">\n\n  \u003clabel for=\"city\">شهر:\u003c/label>\n  \u003cselect id=\"city\">\n    \u003coption>تهران\u003c/option>\n    \u003coption>مشهد\u003c/option>\n    \u003coption>تبریز\u003c/option>\n    \u003coption>شیراز\u003c/option>\n  \u003c/select>\n\n  \u003clabel>\u003cinput type=\"checkbox\" name=\"music\"> موسیقی\u003c/label>\n  \u003clabel>\u003cinput type=\"checkbox\" name=\"art\"> هنر\u003c/label>\n\n  \u003clabel for=\"notes\">توضیحات:\u003c/label>\n  \u003ctextarea id=\"notes\">\u003c/textarea>\n\n  \u003cbutton type=\"submit\">ثبت‌نام\u003c/button>\n\u003c/form>"}},{"lessons":[{"title":"متا تگ‌ها، سئوی پایه و دسترسی‌پذیری","content":"\u003cp>تگ‌های \u003ccode class='inline'>&lt;meta&gt;\u003c/code> در head اطلاعاتی مثل توضیح صفحه برای گوگل (\u003ccode class='inline'>description\u003c/code>) یا تنظیم ریسپانسیو (\u003ccode class='inline'>viewport\u003c/code>) را مشخص می‌کنند.\u003c/p>\u003cp>برای دسترسی‌پذیری بهتر: از ویژگی‌های \u003ccode class='inline'>aria-label\u003c/code>، ترتیب منطقی هدینگ‌ها (h1 → h2 → h3) و کنتراست رنگ مناسب استفاده کنید. عناصر تعاملی باید با کیبورد هم قابل استفاده باشند.\u003c/p>","code":{"html":"\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  \u003cmeta name=\"description\" content=\"وبلاگ آموزش برنامه‌نویسی\">\n  \u003ctitle>وبلاگ من\u003c/title>\n\u003c/head>","css":"","js":""},"exercise":"یک متا description مناسب برای صفحهٔ شخصی خودتان بنویسید (حداکثر ۱۵۵ کاراکتر)."},{"title":"HTML5 و ویژگی‌های کاربردی","content":"\u003cp>HTML5 امکانات جدیدی مثل \u003ccode class='inline'>&lt;video&gt;\u003c/code>، \u003ccode class='inline'>&lt;audio&gt;\u003c/code> و \u003ccode class='inline'>&lt;canvas&gt;\u003c/code> (برای رسم گرافیک با جاوااسکریپت) اضافه کرد.\u003c/p>\u003cp>ویژگی‌های \u003ccode class='inline'>data-*\u003c/code> اجازه می‌دهند داده‌های سفارشی روی عنصر ذخیره کنید و بعداً با جاوااسکریپت بخوانید؛ این پایهٔ ساخت وب‌اپلیکیشن‌های تعاملی است.\u003c/p>","code":{"html":"\u003cvideo controls width=\"300\">\n  \u003csource src=\"video.mp4\" type=\"video/mp4\">\n\u003c/video>\n\u003cdiv data-user-id=\"42\" id=\"card\">کارت کاربر\u003c/div>","css":"","js":"console.log(document.getElementById('card').dataset.userId);"},"exercise":"یک عنصر div با ویژگی data-price بسازید و مقدارش را با console.log در جاوااسکریپت چاپ کنید."},{"title":"Open Graph: چطور لینک سایتت توی توییتر/واتساپ قشنگ دیده بشه","content":"\u003cp>وقتی لینک یک سایت رو توی تلگرام، واتساپ یا توییتر می‌فرستید، اون کارت پیش‌نمایش با عکس/عنوان/توضیح از کجا میاد؟ از تگ‌های \u003cb>Open Graph\u003c/b> که در head صفحه قرار می‌گیرن.\u003c/p>","code":{"html":"\u003chead>\n  \u003cmeta property=\"og:title\" content=\"وبلاگ آموزش برنامه‌نویسی\">\n  \u003cmeta property=\"og:description\" content=\"آموزش HTML، CSS و جاوااسکریپت از صفر\">\n  \u003cmeta property=\"og:image\" content=\"https://example.com/cover.jpg\">\n  \u003cmeta property=\"og:url\" content=\"https://example.com\">\n\u003c/head>","css":"","js":""},"exercise":"چهار تگ og برای یک صفحهٔ فرضی محصول (og:title، og:description، og:image، og:url) با محتوای واقعی بنویس."},{"title":"Accessibility عمیق‌تر: نقش‌های ARIA","content":"\u003cp>وقتی یک تگ سمانتیک مناسب وجود نداره (مثلاً یه منوی تب سفارشی با div/button ساخته شده)، ویژگی‌های \u003cb>ARIA\u003c/b> به screen readerها کمک می‌کنن نقش و وضعیت عنصر رو بفهمن: \u003ccode class='inline'>role=\"button\"\u003c/code>، \u003ccode class='inline'>aria-expanded=\"true/false\"\u003c/code> (باز/بسته بودن یک آکاردئون)، \u003ccode class='inline'>aria-hidden=\"true\"\u003c/code> (مخفی‌کردن از screen reader ولی نه از چشم).\u003c/p>\u003cp>\u003cb>قانون طلایی:\u003c/b> همیشه اول تگ سمانتیک درست (button، nav، و...) رو امتحان کن؛ ARIA فقط وقتی لازمه که واقعاً چاره‌ای نیست.\u003c/p>","code":{"html":"\u003cbutton aria-expanded=\"false\" aria-controls=\"panel1\">توضیحات بیشتر\u003c/button>\n\u003cdiv id=\"panel1\" role=\"region\">اینجا محتوای پنهان‌شونده قرار می‌گیرد.\u003c/div>","css":"","js":""},"exercise":"توضیح بده چرا استفاده از \u003cbutton> واقعی برای یک دکمه بهتر از \u003cdiv onclick=...> با role=\"button\" است."},{"title":"HTML Validation و رفع خطاهای رایج","content":"\u003cp>کد نامعتبر HTML (مثل تگ بسته‌نشده، تودرتویی اشتباه، یا ویژگی تکراری) باعث رفتار غیرقابل‌پیش‌بینی در مرورگرهای مختلف می‌شود. ابزار رسمی \u003cb>W3C Markup Validator\u003c/b> کد شما را چک می‌کند و خطاها را دقیقاً نشان می‌دهد.\u003c/p>\u003cp>خطاهای رایج: فراموش‌کردن \u003ccode class='inline'>alt\u003c/code> روی img، تودرتوکردن اشتباه (مثلاً p داخل p)، استفاده از یک id تکراری در چند عنصر، و فراموش‌کردن بستن تگ‌ها.\u003c/p>","code":{"html":"\u003c!-- نسخهٔ اشتباه: -->\n\u003c!-- \u003cp>یک متن \u003cp>متن تودرتو\u003c/p>\u003c/p> -->\n\n\u003c!-- نسخهٔ درست: -->\n\u003cp>یک متن\u003c/p>\n\u003cp>متن دوم، نه تودرتو\u003c/p>","css":"","js":""},"exercise":"یک تکه HTML با ۳ خطای عمدی (id تکراری، تگ بسته‌نشده، alt فراموش‌شده) بنویس، بعد خودت هر سه رو پیدا و درست کن."},{"title":"Picture و srcset: تصاویر واقعاً ریسپانسیو","content":"\u003cp>یک img ساده همیشه همون فایل رو برای همه صفحه‌نمایش‌ها می‌فرسته — حتی موبایل کوچیک. با ویژگی \u003ccode class='inline'>srcset\u003c/code> می‌تونی چند نسخه با عرض‌های مختلف بدی و بذاری مرورگر بر اساس اندازهٔ صفحه، بهترین رو انتخاب کنه. تگ \u003ccode class='inline'>&lt;picture&gt;\u003c/code> کنترل بیشتری می‌ده: می‌تونی فرمت‌های متفاوت (مثل WebP با fallback به JPG) یا حتی تصویر کاملاً متفاوت برای موبایل تعریف کنی.\u003c/p>","code":{"html":"\u003cimg src=\"small.jpg\" srcset=\"small.jpg 480w, medium.jpg 800w, large.jpg 1200w\" sizes=\"(max-width: 600px) 480px, 800px\" alt=\"منظرهٔ کوهستان\">\n\n\u003cpicture>\n  \u003csource srcset=\"photo.webp\" type=\"image/webp\">\n  \u003csource srcset=\"photo.jpg\" type=\"image/jpeg\">\n  \u003cimg src=\"photo.jpg\" alt=\"تصویر محصول\">\n\u003c/picture>","css":"","js":""},"exercise":"توضیح بده چرا فرستادن یک تصویر ۲ مگابایتی به یک گوشی موبایل با صفحهٔ کوچیک، هم برای کاربر هم برای سئو (سرعت صفحه) بده، و srcset چطور این مشکل رو حل می‌کنه."},{"title":"جدول پیشرفته: caption، colgroup، thead/tbody/tfoot","content":"\u003cp>یک جدول حرفه‌ای فقط tr/td نیست: \u003ccode class='inline'>&lt;caption&gt;\u003c/code> عنوان جدول رو برای screen readerها و خواننده مشخص می‌کنه، \u003ccode class='inline'>&lt;thead&gt;\u003c/code>/\u003ccode class='inline'>&lt;tbody&gt;\u003c/code>/\u003ccode class='inline'>&lt;tfoot&gt;\u003c/code> جدول رو به سربرگ/بدنه/پابرگ معنایی تقسیم می‌کنن (مفید برای جدول‌های بلند و استایل‌دهی)، و \u003ccode class='inline'>&lt;colgroup&gt;\u003c/code>/\u003ccode class='inline'>&lt;col&gt;\u003c/code> اجازه می‌ده به کل یک ستون (نه هر سلول جدا) استایل بدی.\u003c/p>","code":{"html":"\u003ctable>\n  \u003ccaption>گزارش فروش فصلی\u003c/caption>\n  \u003ccolgroup>\n    \u003ccol style=\"background:#f5f5f5\">\n    \u003ccol span=\"2\">\n  \u003c/colgroup>\n  \u003cthead>\n    \u003ctr>\u003cth>ماه\u003c/th>\u003cth>فروش\u003c/th>\u003cth>سود\u003c/th>\u003c/tr>\n  \u003c/thead>\n  \u003ctbody>\n    \u003ctr>\u003ctd>فروردین\u003c/td>\u003ctd>۱۰۰\u003c/td>\u003ctd>۲۰\u003c/td>\u003c/tr>\n    \u003ctr>\u003ctd>اردیبهشت\u003c/td>\u003ctd>۱۲۰\u003c/td>\u003ctd>۳۰\u003c/td>\u003c/tr>\n  \u003c/tbody>\n  \u003ctfoot>\n    \u003ctr>\u003ctd>مجموع\u003c/td>\u003ctd>۲۲۰\u003c/td>\u003ctd>۵۰\u003c/td>\u003c/tr>\n  \u003c/tfoot>\n\u003c/table>","css":"","js":""},"exercise":"یک جدول گزارش نمرات با caption، thead (نام/درس/نمره)، tbody (۳ ردیف) و tfoot (میانگین) بساز."}],"quiz":[{"q":"کدام متا تگ باعث می‌شود صفحه در موبایل درست نمایش داده شود؟","options":["meta charset","meta viewport","meta description","meta keywords"],"answer":1,"explain":"viewport تنظیم می‌کند صفحه بر اساس عرض دستگاه مقیاس شود."},{"q":"ویژگی‌های data-* برای چه استفاده می‌شوند؟","options":["استایل‌دهی","ذخیرهٔ داده سفارشی قابل خواندن با JS","تعیین زبان صفحه","بارگذاری سریع‌تر تصاویر"],"answer":1,"explain":"می‌توان با element.dataset به این مقادیر در جاوااسکریپت دسترسی داشت."},{"q":"کدام گزینه به بهبود دسترسی‌پذیری (accessibility) کمک می‌کند؟","options":["استفاده از رنگ‌های کم‌کنتراست","ترتیب منطقی هدینگ‌ها و aria-label","حذف alt از تصاویر","استفاده فقط از div"],"answer":1,"explain":"ترتیب صحیح هدینگ‌ها و برچسب‌های aria به ابزارهای کمکی کمک می‌کند صفحه را درست بخوانند."},{"q":"تگ‌های Open Graph (og:*) اصلی‌ترین کاربردشون چیه؟","options":["افزایش سرعت سایت","کنترل ظاهر پیش‌نمایش لینک هنگام اشتراک‌گذاری در شبکه‌های اجتماعی","رمزنگاری داده","تعریف فونت صفحه"],"answer":1,"explain":"شبکه‌های اجتماعی از این تگ‌ها برای ساخت کارت پیش‌نمایش لینک استفاده می‌کنند."},{"q":"طبق قانون طلایی ARIA، چه زمانی باید از ویژگی‌های ARIA استفاده کرد؟","options":["همیشه، روی همهٔ عناصر","فقط وقتی تگ سمانتیک مناسبی برای اون نقش وجود نداره","فقط برای تصاویر","هیچ‌وقت، منسوخ شده"],"answer":1,"explain":"اول باید سراغ تگ سمانتیک درست رفت؛ ARIA مکمل است نه جایگزین اول."}],"challenge":{"task":"یه صفحهٔ محصول فرضی بساز که کامل برای اشتراک‌گذاری و سئو آماده باشه: title و meta description مناسب، ۴ تگ Open Graph (title/description/image/url)، و یه دکمهٔ 'توضیحات بیشتر' که با aria-expanded وضعیتش رو نشون بده (نیازی به جاوااسکریپت واقعی نیست، فقط attributeها رو درست بذار).","hint1":"اول head رو کامل کن: title، meta description، بعد چهارتا og:. بعد برو سراغ بدنهٔ صفحه.","hint2":"دکمه باید aria-expanded=\"false\" داشته باشه (چون پیش‌فرض بسته‌ست) و aria-controls به id همون پنل اشاره کنه.","solution":"\u003chead>\n  \u003ctitle>نام محصول | فروشگاه ما\u003c/title>\n  \u003cmeta name=\"description\" content=\"توضیح کوتاه محصول برای گوگل\">\n  \u003cmeta property=\"og:title\" content=\"نام محصول\">\n  \u003cmeta property=\"og:description\" content=\"توضیح برای شبکهٔ اجتماعی\">\n  \u003cmeta property=\"og:image\" content=\"https://example.com/product.jpg\">\n  \u003cmeta property=\"og:url\" content=\"https://example.com/product\">\n\u003c/head>\n\u003cbody>\n  \u003ch1>نام محصول\u003c/h1>\n  \u003cbutton aria-expanded=\"false\" aria-controls=\"details\">توضیحات بیشتر\u003c/button>\n  \u003cdiv id=\"details\">جزئیات کامل محصول...\u003c/div>\n\u003c/body>"}},{"lessons":[{"title":"Web Components: ساخت عنصر HTML سفارشی","content":"\u003cp>سایت‌های بزرگ (مثل اپل) رابط کاربری را از قطعات کوچک و مستقل به نام \u003cb>کامپوننت\u003c/b> می‌سازند. Web Components استانداردی مرورگرمحور برای همین کار است، بدون نیاز به هیچ فریم‌ورکی.\u003c/p>\u003cp>\u003ccode class='inline'>customElements.define('my-tag', class extends HTMLElement {...})\u003c/code> یک تگ HTML کاملاً جدید می‌سازد. \u003cb>Shadow DOM\u003c/b> (با \u003ccode class='inline'>attachShadow\u003c/code>) استایل و مارک‌آپ کامپوننت را از بقیهٔ صفحه ایزوله می‌کند تا CSS آن با بقیهٔ سایت تداخل نکند.\u003c/p>","code":{"html":"\u003cmy-badge text=\"پرمیوم\">\u003c/my-badge>\n\u003cmy-badge text=\"جدید\">\u003c/my-badge>","css":"","js":"class MyBadge extends HTMLElement {\n  connectedCallback() {\n    const text = this.getAttribute('text') || 'برچسب';\n    const shadow = this.attachShadow({ mode: 'open' });\n    shadow.innerHTML =\n      '\u003cstyle>span{background:#8B7CF6;color:#fff;padding:6px 14px;border-radius:20px;font-family:sans-serif;margin-left:6px;display:inline-block;}\u003c/style>' +\n      '\u003cspan>' + text + '\u003c/span>';\n  }\n}\ncustomElements.define('my-badge', MyBadge);"},"exercise":"یک Web Component به نام my-card بسازید که یک عنوان و یک متن را به‌عنوان attribute بگیرد و آن‌ها را داخل یک کارت با Shadow DOM نمایش دهد."},{"title":"بهینه‌سازی عملکرد و Core Web Vitals در HTML","content":"\u003cp>سایت‌های سنگین (پر از تصویر و ویدیو) برای سریع‌ماندن از چند تکنیک استفاده می‌کنند: \u003ccode class='inline'>loading=\"lazy\"\u003c/code> روی تصاویر (بارگذاری فقط وقتی نزدیک دیدرس کاربر می‌شوند)، \u003ccode class='inline'>defer\u003c/code>/\u003ccode class='inline'>async\u003c/code> روی اسکریپت‌ها (جلوگیری از بلاک‌شدن رندر صفحه)، و \u003ccode class='inline'>&lt;link rel=\"preconnect\"&gt;\u003c/code> برای برقراری زودهنگام اتصال به سرورهای مهم.\u003c/p>\u003cp>API مرورگری \u003ccode class='inline'>IntersectionObserver\u003c/code> اجازه می‌دهد خودتان دقیقاً تشخیص دهید چه زمانی یک عنصر وارد صفحهٔ دید کاربر شده است — پایهٔ لود تنبل (lazy load) سفارشی.\u003c/p>","code":{"html":"\u003cdiv style=\"height:200px;overflow:auto;border:1px solid #ccc;padding:10px;\">\n  \u003cdiv style=\"height:300px;\">اسکرول کن پایین ⬇️\u003c/div>\n  \u003cdiv id=\"target\" style=\"height:100px;background:#5FD3A0;\">هدف مشاهده\u003c/div>\n\u003c/div>\n\u003cp id=\"status\">در انتظار ورود عنصر هدف به دید...\u003c/p>","css":"","js":"const target = document.getElementById('target');\nconst status = document.getElementById('status');\nconst observer = new IntersectionObserver((entries) => {\n  entries.forEach(entry => {\n    if (entry.isIntersecting) {\n      status.textContent = '✅ عنصر دیده شد! الان زمان بارگذاری تصویر واقعی است.';\n    }\n  });\n});\nobserver.observe(target);"},"exercise":"در پروژهٔ واقعی خودتان همهٔ تصاویر پایین صفحه را loading=\"lazy\" کنید و یک preconnect برای فونت گوگل اضافه کنید."},null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"css","name":"CSS","desc":"ظاهر، چیدمان و انیمیشن صفحات","covers":["Selector, Color, Background, Font, Box Model","Display, Position, Flexbox, Grid","Responsive Design, Media Query","Animation, Transition, Transform, Pseudo-class/element","Custom Properties (Variables)","Mobile First, Component Design","Performance, Accessibility, Design System"],"kind":"web","icon":"🎨","levels":[{"lessons":[null,null,null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"js","name":"جاوااسکریپت","desc":"تعامل، منطق و پویایی صفحات وب","covers":["Variables, Data Types, Operators, Conditions, Loops","Functions, Arrays, Objects","Scope, Hoisting, Destructuring, Spread/Rest","DOM: Selecting, Events, Forms, LocalStorage","Callback, Promise, async/await, Fetch/API","Closures, Prototype, Classes, this","Event Loop, Call Stack (مفهومی)"],"kind":"web","icon":"⚡","levels":[{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"git","name":"Git و GitHub","desc":"بدون کنترل نسخه، هیچ تیمی نمی‌تونه روی یک کد کار کنه","covers":["Git چیست، Repository، Commit","git add/commit/status/log/diff","Branch، Merge، Conflict","GitHub: Remote، Push/Pull، Clone","Pull Request، Fork، Code Review","gitignore، README"],"kind":"theory","icon":"🐙","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"typescript","name":"TypeScript","desc":"همون جاوااسکریپت، ولی با یک لایهٔ ایمنی که جلوی خیلی از باگ‌ها رو قبل از اجرا می‌گیره","covers":["چرا TypeScript، Type Annotation پایه","Interface و Type Alias","Union Types، Optional Properties","Generics","Type با توابع و آرایه‌ها","tsconfig و کامپایل به JS"],"kind":"theory","icon":"🔷","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"react","name":"React","desc":"ساخت رابط کاربری با کامپوننت — پایهٔ لازم برای React Native هم همینه","covers":["Component-Based Thinking، Props","useState، Event Handling","Conditional Rendering، لیست‌ها و key","useEffect، Controlled Forms، Lifting State Up","Custom Hooks، useContext، useMemo/useCallback"],"kind":"web","icon":"⚛️","levels":[{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"threejs","name":"Three.js / WebGL","desc":"گرافیک سه‌بعدی واقعی توی مرورگر — همین‌جا رندر می‌شه","covers":["Scene، Camera، Renderer","Geometry، Material، Light","انیمیشن با requestAnimationFrame","Raycaster و تعامل با موس","Texture، Group","WebGL خام، مقدمهٔ WebGPU"],"kind":"web","icon":"🧊","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"seo","name":"سئو (SEO)","desc":"دیده‌شدن سایت در نتایج جستجو","covers":["Search Engine, Crawl, Index, Ranking","Keyword Research, Search Intent","Semantic HTML, Sitemap, Robots.txt, Canonical","Structured Data (Schema), Core Web Vitals","Title, Meta Description, Heading Structure","Internal Linking","Search Console, Analytics"],"kind":"theory","icon":"🔍","levels":[{"lessons":[null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"python","name":"پایتون","desc":"زبانی ساده و قدرتمند — با یک محیط اجرای واقعی همین‌جا توی مرورگر","covers":["Variables, Data Types, Print/Input, Strings, f-strings","Conditions, Loops (for/while)","List, Dict, Tuple, Slicing, Comprehension","Functions, Modules (math/random/datetime)","OOP: Class, Inheritance, Polymorphism","Exception Handling (try/except)","Decorators, Generators","فایل، CSV، JSON، Context Manager، *args/**kwargs"],"kind":"python","icon":"🐍","levels":[{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"datascience","name":"NumPy، Pandas و هوش مصنوعی","desc":"از آرایه‌های سریع تا رگرسیون خطی از صفر — با اجرای واقعی همین‌جا","covers":["NumPy: Array، Vectorized Operations، Broadcasting","Pandas: DataFrame، Series، فیلتر، GroupBy","Machine Learning: Train/Test Split","رگرسیون خطی از صفر با Gradient Descent","Overfitting در برابر Underfitting","از ML کلاسیک تا شبکهٔ عصبی و LLM"],"kind":"python","icon":"📊","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"pybackend","name":"بک‌اند پایتون: FastAPI","desc":"همون دانش پایتونت رو بردار و یه API واقعی و سریع بساز","covers":["FastAPI: Routing، Path/Query Parameters","Pydantic: اعتبارسنجی خودکار داده","SQLAlchemy ORM و اتصال به PostgreSQL","Authentication با JWT در FastAPI","تست خودکار با pytest، Logging و Debugging"],"kind":"theory","icon":"⚡","levels":[{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"backend-concepts","name":"مفاهیم Backend","desc":"قبل از Node، باید بفهمی سرور و کلاینت اصلاً چطور حرف می‌زنن","covers":["Client, Server, Request, Response","HTTP, HTTPS","REST API, JSON","Cookies, Sessions","Authentication, Authorization","Server Architecture, API Design","Routing, Middleware, Validation"],"kind":"theory","icon":"🌐","levels":[{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]}]},{"id":"node","name":"Node.js (بک‌اند)","desc":"ساخت سرور، API و دیتابیس برای اپلیکیشن‌های واقعی","covers":["Node.js چیست، Event Loop، non-blocking I/O","npm, package.json, Modules, File System","http Module، Express.js، Routing، Middleware، Router","REST API کامل (CRUD)، Validation","Environment Variables، Auth Middleware","WebSocket (Socket.io)","Logging، CI/CD، Docker، Cluster"],"kind":"theory","icon":"🟩","levels":[{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"database","name":"Database","desc":"بدون دیتابیس، بک‌اند واقعی ناقص است — اینجا کوئری واقعی می‌نویسی و اجرا می‌کنی","covers":["Database, Table, Row, Column, PK/FK","CRUD: SELECT, INSERT, UPDATE, DELETE","JOIN, Index, Transactions","PostgreSQL در Node (کتابخانهٔ pg)","MongoDB و مقایسهٔ SQL در برابر NoSQL"],"kind":"sql","icon":"🗄️","levels":[{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"security","name":"امنیت Backend","desc":"سناریوهای واقعی حمله و دفاع — در یک محیط کاملاً امن و آفلاین","covers":["Authentication, Password Hashing, JWT","CORS, CSRF, XSS","SQL Injection (حمله و دفاع زنده)","Rate Limiting, Input Validation","Environment Variables, Security Headers"],"kind":"sql","icon":"🛡️","levels":[{"lessons":[null],"quiz":[null,null,null]},{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"payment","name":"اتصال درگاه پرداخت","desc":"از سبد خرید تا پول واقعی که به حساب می‌شینه","covers":["چرا خودمون مستقیم شماره کارت رو ذخیره نمی‌کنیم","Payment Gateway، Stripe مفهومی","جریان کامل پرداخت (Checkout Flow)","Webhook: تایید پرداخت از سمت درگاه","حالت تست در برابر تولید (Test/Live Mode)","استرداد وجه (Refund) و مدیریت خطا"],"kind":"theory","icon":"💳","levels":[{"lessons":[null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null]}]},{"id":"mobile","name":"اپلیکیشن موبایل (React Native)","desc":"همون دانش React/JS رو بردار و یک اپ واقعی برای اندروید/iOS بساز","covers":["React Native چیست، تفاوت با وب","Expo، راه‌اندازی پروژه","کامپوننت‌های پایه: View, Text, Image, ScrollView","Flexbox در React Native، Style","State، TextInput، Touchable","Navigation بین صفحات","Fetch از API واقعی، AsyncStorage","Build و انتشار در Store"],"kind":"theory","icon":"📱","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"c","name":"C — پایه تا فوق‌پیشرفته","desc":"نزدیک‌ترین زبان به سخت‌افزار — همون‌جایی که یونیکس، لینوکس و اکثر زبان‌های دیگه ازش ساخته شدن","covers":["Syntax، متغیرها، انواع داده","if/switch، حلقه‌ها، توابع، آرایه/String","Pointer، Struct، Enum، Dynamic Memory","Linked List، Stack/Queue، Tree/Graph، Hash Table","الگوریتم و Bit Manipulation","Process/Thread، System Call، Networking، Embedded، Kernel-level"],"kind":"theory","icon":"🔧","levels":[{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"cpp","name":"++C — پایه تا فوق‌پیشرفته","desc":"C به‌علاوهٔ شیءگرایی — زبان اصلی موتورهای بازی، نرم‌افزارهای مالی پرسرعت و سیستم‌های بزرگ","covers":["Syntax، Variable، Condition، Loop، Function، Array، String","Pointer/Reference، Struct، Class، Constructor/Destructor، OOP","Inheritance، Polymorphism، Template، STL، Exception Handling","Modern C++: Lambda، Smart Pointer، RAII، Move Semantics","Multithreading، Design Patterns، Performance","Memory Model، Graphics (OpenGL/Vulkan)، Unreal Engine"],"kind":"theory","icon":"➕","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"csharp","name":"#C — پایه تا فوق‌پیشرفته","desc":"زبان مایکروسافت — از اپلیکیشن سازمانی با ASP.NET تا ساخت بازی با Unity","covers":["Syntax، Variable، Condition، Loop، Function، Array، String","OOP: Class/Object، Constructor، Inheritance، Interface، Polymorphism","Collections، Generics، LINQ، Delegates، Events، async/await",".NET Runtime، Garbage Collector، Dependency Injection","ASP.NET Core، REST API، Entity Framework Core، Microservices","مسیر بازی‌سازی: Unity، 2D/3D، Physics، Shader"],"kind":"theory","icon":"🎮","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"java","name":"Java — پایه تا فوق‌پیشرفته","desc":"Write Once, Run Anywhere — زبان اصلی سیستم‌های سازمانی بزرگ، اندروید و بانکداری","covers":["Syntax، Variable، Condition، Loop، Method، Array، String","OOP: Class/Object، Inheritance، Polymorphism، Interface","Collections، Generics، Lambda، Stream API","JVM، JDK/JRE، Garbage Collection، Threads/Concurrency","Maven/Gradle، JUnit، Spring Boot، REST API، Hibernate/JPA","JVM Internals، Microservices، Caching، معماری سیستم‌های بزرگ"],"kind":"theory","icon":"☕","levels":[{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null],"quiz":[null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"wordpress","name":"وردپرس — از صفر تا توسعهٔ حرفه‌ای","desc":"بیش از ۴۰٪ اینترنت با این سیستم ساخته شده — از استفادهٔ روزمره تا نوشتن پلاگین با PHP","covers":["نصب، پیشخوان، نوشته/صفحه، رسانه","قالب، ویرایشگر گوتنبرگ، منو/ویجت، افزونه","ساختار فایل، PHP پایه، Template Hierarchy، The Loop، Child Theme، Hooks","Custom Post Type، ساخت افزونه، WooCommerce، REST API، امنیت و سرعت"],"kind":"theory","icon":"📰","levels":[{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null],"quiz":[null,null,null,null]},{"lessons":[null,null,null,null,null,null],"quiz":[null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null,null,null,null,null]}]},{"id":"projects","name":"پروژه‌های نهایی","desc":"جایی که پروژه‌های اسباب‌بازی تمام می‌شوند و کار واقعی شروع می‌شود","covers":["Personal Finance App","Authentication System","Online Shop (Full-Stack)","Admin Dashboard","پروژهٔ نهایی: یک Full-Stack Application کامل"],"kind":"theory","icon":"🚀","levels":[{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null]}]},{"id":"pyzero","name":"پایتون از صفر تا فوق‌تخصصی","desc":"۲۰۰ درس: از نصب و اولین print تا CPython، async و ساخت مفسر — با اجرای واقعی در مرورگر — منتشرشده تا اینجا: 200 از ۲۰۰ درس","covers":["مبانی: متغیر، شرط، حلقه، تابع","ساختمان داده‌ها و فایل","OOP، generator، decorator","تست، بسته‌بندی، وب و دیتابیس","asyncio، thread، بهینه‌سازی","داخل CPython و معماری سیستم‌ها"],"kind":"python","icon":"🐍","levels":[{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]}]},{"id":"ai","name":"هوش مصنوعی از صفر تا LLM","desc":"۲۰۰ درس: ریاضی، یادگیری ماشین، یادگیری عمیق، Transformer، RAG و عامل‌ها — منتشرشده تا اینجا: 200 از ۲۰۰ درس","covers":["ریاضی و NumPy/pandas","یادگیری ماشین کلاسیک","شبکه‌های عصبی و PyTorch","Transformer و LLM","RAG و Agent","آموزش مقیاس‌پذیر و MLOps"],"kind":"python","icon":"🤖","levels":[{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]}]},{"id":"network","name":"شبکه از صفر تا فوق‌تخصصی","desc":"۲۰۰ درس: از OSI و زیرشبکه‌بندی تا BGP، دیتاسنتر و eBPF — منتشرشده تا اینجا: 200 از ۲۰۰ درس","covers":["OSI/TCP-IP، IP و زیرشبکه","سوئیچینگ و مسیریابی","امنیت، VPN و فایروال","ابر، اتوماسیون و SDN","پروتکل‌ها در عمق"],"kind":"theory","icon":"🌐","levels":[{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]}]},{"id":"it","name":"IT و زیرساخت از صفر تا فوق‌تخصصی","desc":"۲۰۰ درس: از نصب ویندوز و لینوکس تا Kubernetes، SRE و امنیت سازمانی — منتشرشده تا اینجا: 200 از ۲۰۰ درس","covers":["ویندوز، لینوکس، پشتیبانی","Active Directory و سرورها","مجازی‌سازی و ابر","DevOps، SRE و مشاهده‌پذیری","امنیت و انطباق"],"kind":"theory","icon":"🖥️","levels":[{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]}]},{"id":"hardware","name":"سخت‌افزار از صفر تا فوق‌تخصصی","desc":"۲۰۰ درس: الکترونیک، ساخت و تعمیر PC، Arduino/ESP32، FPGA و طراحی تراشه — منتشرشده تا اینجا: 150 از ۲۰۰ درس","covers":["الکترونیک و منطق دیجیتال","ساخت و عیب‌یابی کامپیوتر","میکروکنترلر و IoT","معماری کامپیوتر و FPGA","طراحی تراشه و تولید"],"kind":"theory","icon":"🔧","levels":[{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]},{"lessons":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"quiz":[null,null,null,null,null,null,null,null]}]}];
+</script>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <a class="logo" href="#/">کدستان<span class="dot">.</span></a>
+    <nav class="nav" id="mainNav">
+      <a href="#/" data-p="">خانه</a><a href="#/courses" data-p="courses">دوره‌ها</a><a href="#/pricing" data-p="pricing">اشتراک</a><a href="#/about" data-p="about">درباره ما</a>
+    </nav>
+    <div class="overall" id="overallBox"><div class="bar"><span id="overallBar" style="width:0%"></span></div><span class="pct" id="overallPct">۰٪</span></div>
+    <button class="theme-btn" id="themeBtn" data-do="toggleTheme()" aria-label="تغییر تم">🌙</button>
+    <div id="member"></div>
+  </div>
+</header>
+<div id="demo"></div><main id="site"><p class="loading">در حال دریافت دوره‌ها…</p></main>
+<div id="appShell" style="display:none">
+
+<div class="container">
+  <div class="pill-row" id="topicNav"></div>
+  <div class="pill-row" id="levelNav"></div>
+  <div id="content"></div>
+</div>
+
+</div>
+
+
+<script>
+const LEVEL_NAMES=["مبتدی","متوسط","پیشرفته","فوق پیشرفته"];
+let progress = {};
+let current = { topic:null, level:0, lesson:0, view:'home' };
+let quizState = null;
+let challengeState = { hint1:false, hint2:false, solution:false };
+let projectState = {};
+
+function defaultProgressFor(topicId){
+  const t = TOPICS.find(x=>x.id===topicId);
+  const completed = {}; const quizPassed = {};
+  t.levels.forEach((lv,i)=>{ completed[i]=[]; quizPassed[i]=false; });
+  return { unlockedLevel:0, completed, quizPassed };
+}
+
+async function loadProgress(){
+  try{
+    const r = {value:localStorage.getItem(prefix+'progress')};
+    if(r && r.value) progress = JSON.parse(r.value);
+  }catch(e){ progress = {}; }
+  TOPICS.forEach(t=>{ if(!progress[t.id]) progress[t.id] = defaultProgressFor(t.id); });
+  render();
+}
+async function saveProgress(){
+  try{ localStorage.setItem(prefix+'progress', JSON.stringify(progress)); }catch(e){}
+}
+
+function isLevelUnlocked(topicId, levelIdx){ return levelIdx <= progress[topicId].unlockedLevel; }
+function isLessonDone(topicId, levelIdx, lessonIdx){ return progress[topicId].completed[levelIdx].includes(lessonIdx); }
+function markLessonDone(topicId, levelIdx, lessonIdx){
+  const arr = progress[topicId].completed[levelIdx];
+  if(!arr.includes(lessonIdx)) arr.push(lessonIdx);
+  saveProgress();
+}
+function topicTotalUnits(t){ return t.levels.reduce((s,lv)=>s+lv.lessons.length,0)+t.levels.length; }
+function topicDoneUnits(t){
+  const p = progress[t.id]; let done=0;
+  t.levels.forEach((lv,i)=>{ done += p.completed[i].length; if(p.quizPassed[i]) done+=1; });
+  return done;
+}
+function topicPct(t){ return Math.round(100*topicDoneUnits(t)/topicTotalUnits(t)); }
+function overallPct(){
+  let done=0,total=0;
+  TOPICS.forEach(t=>{ done+=topicDoneUnits(t); total+=topicTotalUnits(t); });
+  return total? Math.round(100*done/total):0;
+}
+function faNum(n){ return String(n).replace(/[0-9]/g, d=>"۰۱۲۳۴۵۶۷۸۹"[d]); }
+
+/* ================= NAV ================= */
+function renderTopicNav(){
+  const nav = document.getElementById('topicNav');
+  nav.innerHTML = TOPICS.map(t=>`
+    <button class="pill ${current.topic===t.id?'active':''}" data-do="selectTopic('${t.id}')">
+      <span>${t.icon}</span><span>${t.name}</span><span class="badge">${faNum(topicPct(t))}٪</span>
+    </button>`).join('');
+
+  const levelNav = document.getElementById('levelNav');
+  if(!current.topic){ levelNav.innerHTML=''; levelNav.style.display='none'; return; }
+  levelNav.style.display='flex';
+  const t = TOPICS.find(x=>x.id===current.topic);
+  levelNav.innerHTML = t.levels.map((lv,i)=>{
+    const unlocked = isLevelUnlocked(t.id,i);
+    const active = current.level===i && (current.view==='lesson'||current.view==='quiz');
+    const passed = progress[t.id].quizPassed[i];
+    return `<button class="pill ${active?'active':''} ${unlocked?'':'locked'}" ${unlocked?`data-do="openLevel('${t.id}',${i})"`:''}>
+      <span>${unlocked ? (passed?'✓':(i+1)) : '🔒'}</span><span>${LEVEL_NAMES[i]}</span>
+    </button>`;
+  }).join('');
+  if(t.project || t.projects){
+    levelNav.innerHTML += `<button class="pill ${current.view==='project'?'active':''}" data-do="openProject('${t.id}')"><span>🚀</span><span>${t.projects?'پروژه‌ها':'پروژه'}</span></button>`;
+  }
+
+  document.getElementById('overallPct').textContent = faNum(overallPct())+'٪';
+  document.getElementById('overallBar').style.width = overallPct()+'%';
+}
+function selectTopic(id){
+  current = { topic:id, level:0, lesson:0, view:'home' };
+  render();
+  window.scrollTo(0,0);
+}
+function openLevel(topicId, levelIdx){
+  current = { topic:topicId, level:levelIdx, lesson:0, view:'lesson' };
+  render();
+  window.scrollTo(0,0);
+}
+function openLevelChallenge(topicId, levelIdx){
+  current = { topic:topicId, level:levelIdx, lesson:0, view:'challenge' };
+  challengeState = { hint1:false, hint2:false, solution:false };
+  render();
+  window.scrollTo(0,0);
+}
+function openProject(topicId){
+  current = { topic:topicId, level:current.topic===topicId?current.level:0, lesson:0, view:'project' };
+  projectState = {};
+  render();
+  window.scrollTo(0,0);
+}
+function goHome(){
+  current = { topic:null, level:0, lesson:0, view:'home' };
+  render();
+  window.scrollTo(0,0);
+}
+
+/* ================= RENDER ================= */
+function render(){
+  renderTopicNav();
+  const content = document.getElementById('content');
+  if(current.view==='home'){ content.innerHTML = renderHome(); return; }
+  const t = TOPICS.find(x=>x.id===current.topic);
+  if(current.view==='lesson'){ content.innerHTML = renderLesson(t); wirePlayground(t); }
+  else if(current.view==='quiz'){ content.innerHTML = renderQuiz(t); }
+  else if(current.view==='challenge'){ content.innerHTML = renderChallenge(t); }
+  else if(current.view==='project'){ content.innerHTML = renderProjectPage(t); }
+}
+
+function renderHome(){
+  if(current.topic){
+    const t = TOPICS.find(x=>x.id===current.topic);
+    const chips = (t.covers||[]).map(c=>`<span class="pill" style="cursor:default;">${c}</span>`).join('');
+    return `<div class="hero">
+      <h1>${t.icon} ${t.name}</h1>
+      <p>${t.desc}</p>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;color:var(--muted);">این مرحله شامل:</div>
+      <div class="pill-row" style="margin-bottom:20px;">${chips}</div>
+      <div style="text-align:center;">
+        <p style="margin:0 0 16px;">برای شروع، یکی از مراحل بالا را انتخاب کن.</p>
+        <button class="btn btn-p" data-do="openLevel('${t.id}',${progress[t.id].unlockedLevel})">شروع / ادامهٔ یادگیری ▶</button>
+      </div>
+    </div>`;
+  }
+  return `
+  <div class="hero">
+    <h1><span class="hero-num">${faNum(TOPICS.length)}</span> مرحله تا فول‌استک واقعی</h1>
+    <p>از آماده‌سازی ابزار تا HTML، CSS، JavaScript، طراحی UI/UX، Git، TypeScript، React، Three.js، Node.js، Database، امنیت، پرداخت، موبایل و هوش مصنوعی — با چالش، Hint مرحله‌ای، پروژهٔ واقعی و آزمون پس از هر مرحله. جواب پروژه‌ها از اول داده نمی‌شود؛ فقط راهنمایی.</p>
+  </div>
+  <div class="home-grid">
+    ${TOPICS.map(t=>`
+      <button class="home-card" data-do="selectTopic('${t.id}')">
+        <span class="icon">${t.icon}</span>
+        <div class="name">${t.name}</div>
+        <div class="desc">${t.desc}</div>
+        <div class="bar"><span style="width:${topicPct(t)}%"></span></div>
+      </button>`).join('')}
+  </div>`;
+}
+
+function renderLesson(t){
+  const lv = t.levels[current.level];
+  const lesson = lv.lessons[current.lesson];
+  const done = isLessonDone(t.id, current.level, current.lesson);
+  const isLast = current.lesson === lv.lessons.length-1;
+  const quizPassed = progress[t.id].quizPassed[current.level];
+
+  let pg = '';
+  if(t.kind==='web' && lesson.code){
+    pg = `
+    <div class="pg" id="pgWrap">
+      <div class="pg-tabs">
+        <button class="pg-tab active" data-tab="html" data-do="switchPgTab('html')">HTML</button>
+        <button class="pg-tab" data-tab="css" data-do="switchPgTab('css')">CSS</button>
+        <button class="pg-tab" data-tab="js" data-do="switchPgTab('js')">JS</button>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-editor">
+          <textarea id="pgHtml" spellcheck="false">${escapeHtml(lesson.code.html||'')}</textarea>
+          <textarea id="pgCss" spellcheck="false" style="display:none">${escapeHtml(lesson.code.css||'')}</textarea>
+          <textarea id="pgJs" spellcheck="false" style="display:none">${escapeHtml(lesson.code.js||'')}</textarea>
+        </div>
+        <div class="pg-prev"><iframe id="pgFrame" sandbox="allow-scripts"></iframe></div>
+      </div>
+      <div class="pg-controls">
+        <button class="btn btn-p" data-do="runPlayground()">▶ اجرا</button>
+        <button class="btn btn-g" data-do="resetPlayground()">بازنشانی</button>
+        <span class="pg-status" id="pgStatus"></span>
+      </div>
+    </div>`;
+  } else if(t.kind==='python' || (t.kind==='theory' && lesson.py)){
+    pg = `
+    <div class="pg">
+      <div class="pg-tabs"><div class="pg-tab active">main.py</div></div>
+      <div class="pg-editor"><textarea id="pyCode" spellcheck="false" style="min-height:210px;">${escapeHtml(lesson.py||'')}</textarea></div>
+      <div class="pg-out" id="pyOut">خروجی برنامه اینجا نمایش داده می‌شود.</div>
+      <div class="pg-controls">
+        <button class="btn btn-p" data-do="runPython()">▶ اجرا</button>
+        <button class="btn btn-g" data-do="resetPython()">بازنشانی</button>
+        <span class="pg-status" id="pyStatus"></span>
+      </div>
+    </div>`;
+  } else if(t.kind==='sql' && lesson.sql!==undefined){
+    pg = `
+    <div class="pg">
+      <div class="pg-tabs"><div class="pg-tab active">query.sql</div></div>
+      <div class="pg-editor"><textarea id="sqlCode" spellcheck="false" style="min-height:230px;">${escapeHtml(lesson.sql||'')}</textarea></div>
+      <div class="pg-out" id="sqlOut">نتیجهٔ کوئری اینجا نمایش داده می‌شود.</div>
+      <div class="pg-controls">
+        <button class="btn btn-p" data-do="runSql()">▶ اجرا</button>
+        <button class="btn btn-g" data-do="resetSql()">بازنشانی</button>
+        <span class="pg-status" id="sqlStatus"></span>
+      </div>
+    </div>`;
+  }
+
+  return `
+  <div class="crumbs"><a href="#" data-do="goHome()">خانه</a> › <b>${t.name}</b> › ${LEVEL_NAMES[current.level]} › درس ${faNum(current.lesson+1)} از ${faNum(lv.lessons.length)}</div>
+  <div class="card">
+    <div class="lesson-top">
+      <span class="tag">${t.icon} ${t.name} · ${LEVEL_NAMES[current.level]}</span>
+      ${done?'<span class="done-tag">✓ تکمیل‌شده</span>':''}
+    </div>
+    <h1 class="lesson-title">${lesson.title}</h1>
+    <div class="lesson-body">${lesson.content||''}</div>
+    ${pg}
+    <div class="exercise">
+      <div class="et">📝 تمرین</div>
+      <p>${lesson.exercise||''}</p>
+    </div>
+    <div class="actions">
+      ${current.lesson>0?`<button class="btn btn-g" data-do="prevLesson()">◀ درس قبل</button>`:''}
+      <button class="btn btn-p" data-do="completeAndNext()">${done?'ادامه':'تکمیل و ادامه'} ▶</button>
+      ${isLast && lv.challenge?`<button class="btn btn-g" data-do="openLevelChallenge('${t.id}',${current.level})">چالش این سطح 🎯</button>`:''}
+      ${isLast?`<button class="btn btn-o" data-do="goToQuiz()">${quizPassed?'مرور آزمون':'رفتن به آزمون'} 🎯</button>`:''}
+    </div>
+  </div>`;
+}
+
+function prevLesson(){ if(current.lesson>0){ current.lesson--; render(); window.scrollTo(0,0); } }
+function completeAndNext(){
+  markLessonDone(current.topic, current.level, current.lesson);
+  const t = TOPICS.find(x=>x.id===current.topic);
+  const lv = t.levels[current.level];
+  if(current.lesson < lv.lessons.length-1){ current.lesson++; render(); }
+  else { goToQuiz(); }
+  window.scrollTo(0,0);
+}
+function goToQuiz(){
+  current.view='quiz';
+  quizState = { qIndex:0, score:0, answered:false, finished:false };
+  render();
+  window.scrollTo(0,0);
+}
+
+/* ---- html/css/js playground ---- */
+function switchPgTab(tab){
+  document.querySelectorAll('.pg-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.getElementById('pgHtml').style.display = tab==='html'?'block':'none';
+  document.getElementById('pgCss').style.display = tab==='css'?'block':'none';
+  document.getElementById('pgJs').style.display = tab==='js'?'block':'none';
+}
+function resetPlayground(){
+  const t = TOPICS.find(x=>x.id===current.topic);
+  const lesson = t.levels[current.level].lessons[current.lesson];
+  document.getElementById('pgHtml').value = lesson.code.html||'';
+  document.getElementById('pgCss').value = lesson.code.css||'';
+  document.getElementById('pgJs').value = lesson.code.js||'';
+}
+function wirePlayground(t){ const l=t.levels[current.level]&&t.levels[current.level].lessons[current.lesson]; if(t.kind==='web' && l && l.code) setTimeout(runPlayground,50); }
+
+/* ---- python playground ---- */
+function resetPython(){
+  const t = TOPICS.find(x=>x.id===current.topic);
+  const lesson = t.levels[current.level].lessons[current.lesson];
+  document.getElementById('pyCode').value = lesson.py||'';
+  document.getElementById('pyOut').textContent = 'خروجی برنامه اینجا نمایش داده می‌شود.';
+}
+
+/* ================= QUIZ ================= */
+function renderQuiz(t){
+  const lv = t.levels[current.level];
+  const quiz = lv.quiz;
+  if(quizState.finished){
+    const pct = Math.round(100*quizState.score/quiz.length);
+    const passed = pct>=70;
+    if(passed){
+      progress[t.id].quizPassed[current.level]=true;
+      if(progress[t.id].unlockedLevel<current.level+1 && current.level+1<t.levels.length) progress[t.id].unlockedLevel=current.level+1;
+      saveProgress();
+    }
+    const hasNext = current.level+1<t.levels.length;
+    return `
+    <div class="crumbs"><a href="#" data-do="goHome()">خانه</a> › <b>${t.name}</b> › آزمون ${LEVEL_NAMES[current.level]}</div>
+    <div class="card result">
+      <div class="score ${passed?'pass':'fail'}">${faNum(pct)}٪</div>
+      <div class="msg">${passed ? 'آفرین! این مرحله را با موفقیت گذراندی.'+(hasNext?' مرحلهٔ بعد باز شد 🎉':' این آخرین مرحلهٔ این دوره بود 🏁') : 'برای قبولی به حداقل ۷۰٪ نیاز داری. دوباره تلاش کن!'}</div>
+      <div class="row">
+        <button class="btn btn-g" data-do="retakeQuiz()">تلاش دوباره</button>
+        ${passed && hasNext?`<button class="btn btn-p" data-do="openLevel('${t.id}',${current.level+1})">شروع ${LEVEL_NAMES[current.level+1]}</button>`:''}
+        <button class="btn btn-g" data-do="goHome()">بازگشت به خانه</button>
+      </div>
+    </div>`;
+  }
+  const qi = quizState.qIndex; const q = quiz[qi];
+  const bar = quiz.map((_,i)=>`<span class="${i<qi?'done':(i===qi?'cur':'')}"></span>`).join('');
+  return `
+  <div class="crumbs"><a href="#" data-do="goHome()">خانه</a> › <b>${t.name}</b> › آزمون ${LEVEL_NAMES[current.level]}</div>
+  <div class="card">
+    <div class="qbar">${bar}</div>
+    <div class="qnum">سؤال ${faNum(qi+1)} از ${faNum(quiz.length)}</div>
+    <div class="qtext">${_esc(q.q)}</div>
+    <div class="qopts" id="qOpts">${q.options.map((o,i)=>`<button class="qopt" data-do="answerQuiz(${i})">${_esc(o)}</button>`).join('')}</div>
+    <div class="qexplain" id="qExplain">${_esc(q.explain)}</div>
+    <div class="actions"><button class="btn btn-p" id="qNext" style="display:none" data-do="nextQ()">سؤال بعد ▶</button></div>
+  </div>`;
+}
+function answerQuiz(idx){
+  if(quizState.answered) return;
+  quizState.answered=true;
+  const t = TOPICS.find(x=>x.id===current.topic);
+  const q = t.levels[current.level].quiz[quizState.qIndex];
+  if(idx===q.answer) quizState.score++;
+  document.querySelectorAll('#qOpts .qopt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.answer) b.classList.add('correct');
+    else if(i===idx) b.classList.add('wrong');
+  });
+  document.getElementById('qExplain').classList.add('show');
+  document.getElementById('qNext').style.display='inline-block';
+}
+function nextQ(){
+  const t = TOPICS.find(x=>x.id===current.topic);
+  const quiz = t.levels[current.level].quiz;
+  if(quizState.qIndex<quiz.length-1){ quizState.qIndex++; quizState.answered=false; render(); }
+  else { quizState.finished=true; render(); }
+  window.scrollTo(0,0);
+}
+function retakeQuiz(){ quizState={qIndex:0,score:0,answered:false,finished:false}; render(); window.scrollTo(0,0); }
+
+/* ================= CHALLENGE ================= */
+function renderChallenge(t){
+  const lv = t.levels[current.level];
+  const c = lv.challenge;
+  return `
+  <div class="crumbs"><a href="#" data-do="goHome()">خانه</a> › <b>${t.name}</b> › ${LEVEL_NAMES[current.level]} › چالش</div>
+  <div class="card">
+    <div class="lesson-top"><span class="tag">🎯 چالش ${LEVEL_NAMES[current.level]}</span></div>
+    <h1 class="lesson-title">وقتشه خودت بسازی</h1>
+    <div class="lesson-body"><p>${c.task}</p></div>
+    <div class="actions" style="margin-top:10px;">
+      <button class="btn btn-g" data-do="revealHint(1)" ${challengeState.hint1?'disabled':''}>راهنمایی ۱</button>
+      <button class="btn btn-g" data-do="revealHint(2)" ${!challengeState.hint1||challengeState.hint2?'disabled':''}>راهنمایی ۲</button>
+      <button class="btn btn-o" data-do="revealHint('solution')" ${!challengeState.hint2||challengeState.solution?'disabled':''}>نمایش راه‌حل</button>
+    </div>
+    ${challengeState.hint1?`<div class="qexplain show" style="margin-top:16px;"><b>راهنمایی ۱:</b> ${c.hint1}</div>`:''}
+    ${challengeState.hint2?`<div class="qexplain show" style="margin-top:10px;"><b>راهنمایی ۲:</b> ${c.hint2}</div>`:''}
+    ${challengeState.solution?`<div class="code-block" style="margin-top:16px;"><div class="cb-head">راه‌حل غیرفعال</div><pre><code>${escapeHtml(c.solution)}</code></pre></div>`:''}
+    <div class="actions"><button class="btn btn-g" data-do="openLevel('${t.id}',${current.level})">بازگشت به درس‌ها</button></div>
+  </div>`;
+}
+function revealHint(step){
+  if(step===1) challengeState.hint1=true;
+  else if(step===2) challengeState.hint2=true;
+  else challengeState.solution=true;
+  render();
+}
+
+/* ================= PROJECT ================= */
+function renderProjectPage(t){
+  const gradingNote = '';
+  if(t.projects){
+    return `
+    <div class="crumbs"><a href="#" data-do="goHome()">خانه</a> › <b>${t.name}</b> › پروژه‌ها</div>
+    ${t.projects.map((p,i)=>`
+      <div class="card" style="margin-bottom:16px;">
+        <div class="lesson-top"><span class="tag">🚀 پروژه ${faNum(i+1)}</span></div>
+        <h1 class="lesson-title" style="font-size:20px;">${p.title}</h1>
+        <div class="lesson-body"><p>${p.brief}</p></div>
+        <div class="lesson-body"><b>نیازمندی‌ها:</b><ul>${p.requirements.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+        <div class="qexplain show"><b>راهنمایی:</b> ${p.hints.join(' • ')}</div>
+      </div>`).join('')}
+    ${gradingNote}
+    <div class="actions"><button class="btn btn-g" data-do="goHome()">بازگشت</button></div>`;
+  }
+  const p = t.project;
+  return `
+  <div class="crumbs"><a href="#" data-do="goHome()">خانه</a> › <b>${t.name}</b> › پروژه</div>
+  <div class="card">
+    <div class="lesson-top"><span class="tag">🚀 پروژهٔ ${t.name}</span></div>
+    <h1 class="lesson-title">${p.title}</h1>
+    <div class="lesson-body"><p>${p.brief}</p></div>
+    <div class="lesson-body"><b>نیازمندی‌ها:</b><ul>${p.requirements.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+    <div class="qexplain show">${p.hints.map(h=>`<div>💡 ${h}</div>`).join('')}</div>
+    ${gradingNote}
+    <div class="actions"><button class="btn btn-g" data-do="goHome()">بازگشت</button></div>
+  </div>`;
+}
+
+/* ================= SQL PLAYGROUND ================= */
+function resetSql(){
+  const t = TOPICS.find(x=>x.id===current.topic);
+  const lesson = t.levels[current.level].lessons[current.lesson];
+  document.getElementById('sqlCode').value = lesson.sql||'';
+  document.getElementById('sqlOut').textContent = 'نتیجهٔ کوئری اینجا نمایش داده می‌شود.';
+}
+
+/* ================= UTIL ================= */
+function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const EXAM_N = 20, EXAM_PASS = 75;
+const ENG = {stage0:'Getting Started (Setup & Tools)',uiux:'UI/UX Design',html:'HTML',css:'CSS',js:'JavaScript',git:'Git & GitHub',typescript:'TypeScript',react:'React',threejs:'Three.js / WebGL',seo:'SEO',python:'Python',datascience:'NumPy, Pandas & Data Science',pybackend:'Python Backend with FastAPI','backend-concepts':'Backend Concepts',node:'Node.js Backend',database:'Databases',security:'Backend Security',payment:'Payment Gateway Integration',mobile:'Mobile Apps (React Native)',c:'C Programming',cpp:'C++ Programming',csharp:'C# Programming',java:'Java Programming',wordpress:'WordPress Development',projects:'Capstone Projects',pyzero:'Python: Zero to Expert',ai:'Artificial Intelligence: Zero to LLM',network:'Networking: Zero to Expert',it:'IT & Infrastructure: Zero to Expert',hardware:'Hardware: Zero to Expert'};
+function _lsg(k){ try{ return JSON.parse(localStorage.getItem(prefix+k)); }catch(e){ return null; } }
+function _lss(k,v){ try{ localStorage.setItem(prefix+k,JSON.stringify(v)); }catch(e){} }
+function _shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function _fa(n){ return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
+function _esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function examBank(t){return t.bank;}
+let examState = {stage:'intro'};
+
+function openExam(id){ current={topic:id,level:0,lesson:0,view:'exam'}; const p=_lsg('kd_pass_'+id); examState={stage:'intro',pass:p}; render(); window.scrollTo(0,0); }
+function startExam(){
+  const t=TOPICS.find(x=>x.id===current.topic);
+  const qs=_shuf(examBank(t)).slice(0,EXAM_N).map(q=>{ const idx=_shuf(q.options.map((_,i)=>i)); return {q:q.q,options:idx.map(i=>q.options[i]),answer:idx.indexOf(q.answer),explain:q.explain||''}; });
+  examState={stage:'run',qs,i:0,ans:[]}; render(); window.scrollTo(0,0);
+}
+function examPick(k){ examState.ans[examState.i]=k; render(); }
+function examGo(d){ const s=examState; const n=s.i+d; if(n>=0&&n<s.qs.length){ s.i=n; render(); window.scrollTo(0,0); } }
+function examFinish(){
+  const s=examState; const correct=s.qs.reduce((c,q,i)=>c+(s.ans[i]===q.answer?1:0),0); const pct=Math.round(100*correct/s.qs.length);
+  s.stage='result'; s.correct=correct; s.pct=pct; s.passed=pct>=EXAM_PASS;
+  if(s.passed){ const old=_lsg('kd_pass_'+current.topic); if(!old||old.pct<pct) _lss('kd_pass_'+current.topic,{pct,ts:Date.now()}); s.pass=_lsg('kd_pass_'+current.topic); }
+  render(); window.scrollTo(0,0);
+}
+function examToCert(){ examState.stage='cert'; render(); window.scrollTo(0,0); }
+
+function renderExam(t){
+  const s=examState, n=Math.min(EXAM_N,examBank(t).length), need=Math.ceil(n*EXAM_PASS/100);
+  if(s.stage==='intro'){
+    const p=s.pass;
+    return `<div class="card ex-card">
+      <div class="ex-ico">🎓</div><h2>آزمون نهایی «${t.name}»</h2>
+      <div class="ex-facts"><div><b>${_fa(n)}</b><span>سؤال</span></div><div><b>${_fa(EXAM_PASS)}٪</b><span>نمره‌ی قبولی</span></div><div><b>${_fa(need)}</b><span>پاسخ درست لازم</span></div></div>
+      <p>سؤال‌ها از بانک سؤالات دوره به‌صورت تصادفی انتخاب می‌شوند. در حین آزمون پاسخ درست نشان داده نمی‌شود؛ بعد از پایان، مرور کامل با توضیح داری. با قبولی، گواهی PDF دوزبانه (فارسی/انگلیسی) به نام خودت صادر می‌شود.</p>
+      ${p?`<div class="ex-pass">✅ قبلاً با نمره‌ی ${_fa(p.pct)}٪ قبول شده‌ای.</div>`:''}
+      <div class="ex-actions"><button class="btn btn-p" data-do="startExam()">${p?'آزمون دوباره':'شروع آزمون'} ▶</button>${p?`<button class="btn btn-o" data-do="examToCert()">🏅 دریافت گواهی</button>`:''}</div>
+    </div>`;
+  }
+  if(s.stage==='run'){
+    const q=s.qs[s.i], last=s.i===s.qs.length-1, answered=s.ans.filter(a=>a!==undefined).length;
+    return `<div class="card ex-card">
+      <div class="ex-top"><span>سؤال ${_fa(s.i+1)} از ${_fa(s.qs.length)}</span><span>پاسخ‌داده‌شده: ${_fa(answered)}</span></div>
+      <div class="ex-bar"><span style="width:${(s.i+1)/s.qs.length*100}%"></span></div>
+      <h3 class="ex-q">${_esc(q.q)}</h3>
+      <div class="ex-opts">${q.options.map((o,k)=>`<button class="ex-opt ${s.ans[s.i]===k?'sel':''}" data-do="examPick(${k})"><span class="ex-l">${'ابجدهو'[k]||k+1}</span>${_esc(o)}</button>`).join('')}</div>
+      <div class="ex-actions"><button class="btn" data-do="examGo(-1)" ${s.i===0?'disabled':''}>قبلی</button>
+        ${last?`<button class="btn btn-p" data-do="examFinish()" ${answered<s.qs.length?'title="سؤال‌های بدون پاسخ نادرست حساب می‌شوند"':''}>پایان و دیدن نتیجه</button>`:`<button class="btn btn-p" data-do="examGo(1)">بعدی</button>`}</div>
+      <div class="ex-dots">${s.qs.map((_,k)=>`<i class="${k===s.i?'cur':''} ${s.ans[k]!==undefined?'done':''}" data-do="jumpExam(${k})"></i>`).join('')}</div>
+    </div>`;
+  }
+  if(s.stage==='result'){
+    const wrong=s.qs.map((q,i)=>({q,i})).filter(x=>s.ans[x.i]!==x.q.answer);
+    return `<div class="card ex-card">
+      <div class="ex-ico">${s.passed?'🎉':'💪'}</div>
+      <h2>${s.passed?'تبریک! قبول شدی':'این بار نشد؛ دوباره تلاش کن'}</h2>
+      <div class="ex-score ${s.passed?'ok':'bad'}">${_fa(s.pct)}٪</div>
+      <p>${_fa(s.correct)} پاسخ درست از ${_fa(s.qs.length)} · حداقل نمره‌ی قبولی ${_fa(EXAM_PASS)}٪</p>
+      <div class="ex-actions">${s.passed?`<button class="btn btn-o" data-do="examToCert()">🏅 دریافت گواهی PDF</button>`:''}<button class="btn btn-p" data-do="startExam()">آزمون دوباره</button></div>
+      ${wrong.length?`<h3 style="margin-top:26px">مرور پاسخ‌های اشتباه</h3>${wrong.map(({q,i})=>`<div class="ex-rev"><b>${_fa(i+1)}. ${_esc(q.q)}</b><div class="r-bad">پاسخ تو: ${s.ans[i]===undefined?'بدون پاسخ':_esc(q.options[s.ans[i]])}</div><div class="r-ok">پاسخ درست: ${_esc(q.options[q.answer])}</div>${q.explain?`<div class="r-ex">${_esc(q.explain)}</div>`:''}</div>`).join('')}`:'<p>هیچ پاسخ اشتباهی نداشتی. 👏</p>'}
+    </div>`;
+  }
+  /* cert */
+  const nm=_lsg('kd_name')||{};
+  return `<div class="card ex-card">
+    <div class="ex-ico">🏅</div><h2>گواهی پایان دوره</h2>
+    <p>نام و نام خانوادگی‌ات را همان‌طور که می‌خواهی روی گواهی چاپ شود وارد کن.</p>
+    <div class="cert-form">
+      <label>نام<input id="cf1" value="${_esc(nm.f)}" placeholder="مثلاً آتیلا"></label>
+      <label>نام خانوادگی<input id="cl1" value="${_esc(nm.l)}" placeholder="مثلاً ایرج‌دورین"></label>
+      <label>First name (اختیاری)<input id="cf2" dir="ltr" value="${_esc(nm.fe)}" placeholder="Atila"></label>
+      <label>Last name (اختیاری)<input id="cl2" dir="ltr" value="${_esc(nm.le)}" placeholder="Iraj Dorin"></label>
+    </div>
+    <p class="muted-s">اگر نام لاتین را خالی بگذاری، همان نام فارسی در بخش انگلیسی هم چاپ می‌شود.</p>
+    <div class="ex-actions"><button class="btn btn-p" data-do="makeCertificate()">ساخت و دانلود گواهی PDF</button><button class="btn" data-do="openExam('${t.id}')">بازگشت</button></div>
+    <div id="certMsg" class="muted-s"></div><img id="certPrev" alt="" style="display:none;width:100%;margin-top:16px;border-radius:12px;border:1px solid var(--border)">
+  </div>`;
+}
+
+/* ---- رندر در برنامه ---- */
+const _render_ex = render;
+render = function(){
+  if(current.view==='exam'){ renderTopicNav(); const t=TOPICS.find(x=>x.id===current.topic); document.getElementById('content').innerHTML=renderExam(t); return; }
+  _render_ex();
+};
+const _nav_ex = renderTopicNav;
+renderTopicNav = function(){
+  _nav_ex();
+  if(!current.topic) return; const ln=document.getElementById('levelNav'); if(!ln) return;
+  ln.insertAdjacentHTML('beforeend',`<button class="pill ${current.view==='exam'?'active':''}" data-do="openExam('${current.topic}')"><span>🎓</span><span>آزمون نهایی</span></button>`);
+};
+
+/* ---- گواهی ---- */
+async function makeCertificate(){
+  const g=id=>(document.getElementById(id).value||'').trim();
+  const f=g('cf1'), l=g('cl1'); let fe=g('cf2'), le=g('cl2');
+  const msg=document.getElementById('certMsg');
+  if(!f||!l){ msg.textContent='لطفاً نام و نام خانوادگی را وارد کن.'; return; }
+  _lss('kd_name',{f,l,fe,le});
+  if(!fe&&!le){ fe=f; le=l; } else { fe=fe||f; le=le||l; }
+  const t=TOPICS.find(x=>x.id===current.topic); const p=_lsg('kd_pass_'+t.id)||{pct:examState.pct||EXAM_PASS,ts:Date.now()};
+  msg.textContent='در حال ساخت گواهی…';
+  try{ await (document.fonts&&document.fonts.load('700 40px Vazirmatn')); }catch(e){}
+  const id='KD-'+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).toUpperCase().slice(2,5);
+  const cv=drawCertificate({nameFa:f+' '+l,nameEn:fe+' '+le,courseFa:t.name,courseEn:ENG[t.id]||t.name,pct:p.pct,date:new Date(p.ts),id});
+  const jpg=cv.toDataURL('image/jpeg',.93); const prev=document.getElementById('certPrev'); prev.src=jpg; prev.style.display='block';
+  const pdf=buildPdf(jpg,cv.width,cv.height);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'})); a.download='Kodestan-Certificate-'+t.id+'.pdf'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+  msg.textContent='گواهی ساخته شد و دانلود شد. شناسه: '+id;
+}
+function drawCertificate(d){
+  const W=2339,H=1654, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d');
+  const FONT="Vazirmatn, Tahoma, 'Segoe UI', Arial, sans-serif", SERIF="Georgia, 'Times New Roman', serif";
+  const NAVY='#1B1F4B', GOLD='#B8934A', INK='#2A2D4A';
+  let g=c.createLinearGradient(0,0,W,H); g.addColorStop(0,'#FFFDF8'); g.addColorStop(1,'#F6F0E2'); c.fillStyle=g; c.fillRect(0,0,W,H);
+  // watermark
+  c.save(); c.globalAlpha=.045; c.fillStyle=NAVY; c.font='900 900px '+FONT; c.textAlign='center'; c.textBaseline='middle'; c.direction='rtl'; c.fillText('ک',W/2,H/2+40); c.restore();
+  // borders
+  c.strokeStyle=NAVY; c.lineWidth=14; c.strokeRect(60,60,W-120,H-120);
+  c.strokeStyle=GOLD; c.lineWidth=5; c.strokeRect(96,96,W-192,H-192); c.lineWidth=2; c.strokeRect(112,112,W-224,H-224);
+  [[112,112,1,1],[W-112,112,-1,1],[112,H-112,1,-1],[W-112,H-112,-1,-1]].forEach(([x,y,sx,sy])=>{ c.save(); c.translate(x,y); c.scale(sx,sy); c.fillStyle=GOLD; c.beginPath(); c.moveTo(0,0); c.lineTo(110,0); c.lineTo(0,110); c.closePath(); c.fill(); c.restore(); });
+  c.textAlign='center'; c.textBaseline='alphabetic';
+  const fit=(txt,font0,max,dir)=>{ let sz=parseInt(font0.match(/(\d+)px/)[1],10); c.direction=dir; while(sz>20){ c.font=font0.replace(/\d+px/,sz+'px'); if(c.measureText(txt).width<=max) break; sz-=2; } c.font=font0.replace(/\d+px/,sz+'px'); };
+  const T=(txt,y,size,color,weight,dir,fam,max)=>{ c.fillStyle=color; c.direction=dir; const f=`${weight} ${size}px ${fam||FONT}`; fit(txt,f,max||W-480,dir); c.fillText(txt,W/2,y); };
+  // brand
+  T('کدستان',250,86,NAVY,'800','rtl'); T('KODESTAN ACADEMY',305,34,GOLD,'700','ltr',SERIF);
+  T('گواهی پایان دوره',430,110,NAVY,'800','rtl'); T('CERTIFICATE OF COMPLETION',500,48,GOLD,'700','ltr',SERIF);
+  // divider
+  c.strokeStyle=GOLD; c.lineWidth=3; c.beginPath(); c.moveTo(W/2-300,545); c.lineTo(W/2+300,545); c.stroke();
+  // persian block
+  T('بدین‌وسیله گواهی می‌شود که',630,44,INK,'500','rtl');
+  T(d.nameFa,745,100,NAVY,'800','rtl',FONT,W-500);
+  T('دوره‌ی «'+d.courseFa+'» را با موفقیت به پایان رسانده است.',835,46,INK,'600','rtl',FONT,W-440);
+  T('نمره‌ی آزمون نهایی: '+_fa(d.pct)+'٪',900,38,GOLD,'700','rtl');
+  c.strokeStyle='rgba(184,147,74,.5)'; c.lineWidth=2; c.beginPath(); c.moveTo(W/2-500,960); c.lineTo(W/2+500,960); c.stroke();
+  // english block
+  T('This is to certify that',1030,40,INK,'400','ltr',SERIF);
+  T(d.nameEn,1135,92,NAVY,'700','ltr',SERIF,W-500);
+  T('has successfully completed the course',1210,40,INK,'400','ltr',SERIF);
+  T(d.courseEn,1285,56,NAVY,'700','ltr',SERIF,W-440);
+  T('Final exam score: '+d.pct+'%',1345,36,GOLD,'700','ltr',SERIF);
+  // footer
+  const fa=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(d.date);
+  const en=d.date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  c.textAlign='left'; c.direction='ltr'; c.fillStyle=INK; c.font='400 30px '+SERIF; c.fillText('Date: '+en,230,1490); c.fillText('ID: '+d.id,230,1535);
+  c.textAlign='left'; c.direction='rtl'; c.font='500 32px '+FONT; c.fillText('تاریخ: '+fa,230,1445);
+  c.textAlign='right'; c.direction='ltr'; c.fillStyle=INK; c.font='400 30px '+SERIF; c.fillText('Kodestan Academy',W-230,1535);
+  c.strokeStyle=INK; c.lineWidth=2; c.beginPath(); c.moveTo(W-620,1470); c.lineTo(W-230,1470); c.stroke();
+  c.textAlign='right'; c.direction='rtl'; c.font='600 34px '+FONT; c.fillText('از طرف کدستان',W-230,1445);
+  // seal
+  const sx=W/2, sy=1480; const rg=c.createRadialGradient(sx,sy,10,sx,sy,100); rg.addColorStop(0,'#E6C879'); rg.addColorStop(1,'#A47F36');
+  c.fillStyle=rg; c.beginPath(); for(let i=0;i<32;i++){ const a=i/32*2*Math.PI, r=i%2?92:104; c.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r); } c.closePath(); c.fill();
+  c.strokeStyle='#FFF4D2'; c.lineWidth=4; c.beginPath(); c.arc(sx,sy,72,0,7); c.stroke();
+  c.textAlign='center'; c.fillStyle='#FFF9E6'; c.direction='rtl'; c.font='800 44px '+FONT; c.fillText('کدستان',sx,sy+10); c.direction='ltr'; c.font='700 18px '+SERIF; c.fillText('★ KODESTAN ★',sx,sy+42);
+  return cv;
+}
+function buildPdf(dataUrl,pw,ph){
+  const b64=dataUrl.split(',')[1], bin=atob(b64), img=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) img[i]=bin.charCodeAt(i);
+  const enc=new TextEncoder(), parts=[], offs=[]; let len=0; const push=u=>{ parts.push(u); len+=u.length; }; const str=s=>push(enc.encode(s));
+  const W=841.89,H=595.28; str('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const obj=(n,body)=>{ offs[n]=len; str(n+' 0 obj\n'+body+'\nendobj\n'); };
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>'); obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  offs[4]=len; str(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`); push(img); str('\nendstream\nendobj\n');
+  const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`; obj(5,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  obj(6,'<< /Title (Kodestan Certificate) /Producer (Kodestan) >>');
+  const x=len; str('xref\n0 7\n0000000000 65535 f \n'); for(let i=1;i<=6;i++) str(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+  str(`trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${x}\n%%EOF`);
+  const out=new Uint8Array(len); let p=0; for(const u of parts){ out.set(u,p); p+=u.length; } return out;
+}
+
+const SUB={contactUrl:"",freeTopics:["stage0"],halfFreeTopics:["html"],price:""};
+function _topic(id){ return TOPICS.find(t=>t.id===id); }
+function _flatIndex(t, lvl, les){ let n=0; for(let i=0;i<lvl;i++) n+=t.levels[i].lessons.length; return n+les; }
+function _totalLessons(t){ return t.levels.reduce((s,l)=>s+l.lessons.length,0); }
+function _freeCount(t){
+  if(_subActive || SUB.freeTopics.includes(t.id)) return Infinity;
+  if(SUB.halfFreeTopics.includes(t.id)) return Math.ceil(_totalLessons(t)/2);
+  return 0;
+}
+function topicAccess(t){ const f=_freeCount(t); return f===Infinity?'free':(f>0?'half':'paid'); }
+function isViewLocked(t){
+  const f=_freeCount(t); if(f===Infinity) return false;
+  const v=current.view;
+  if(v==='lesson') return _flatIndex(t,current.level,current.lesson) >= f;
+  if(v==='quiz'||v==='challenge') return _flatIndex(t,current.level,t.levels[current.level].lessons.length-1) >= f;
+  if(v==='project'||v==='exam'||v==='cert') return true;
+  return false;
+}
+
+function paywallCard(t){
+  const f=_freeCount(t), half = f>0;
+  const price = SUB.price; const btn=`<a class="btn btn-p" href="#/pricing">جزئیات دسترسی</a>`;
+  return `<div class="card pw">
+    <div class="pw-icon">⭐</div>
+    <h2>این بخش نیاز به اشتراک دارد</h2>
+    <p>${half
+      ? `از دوره‌ی «${t.name}» فقط نیمه‌ی اول درس‌ها رایگان است. ادامه‌ی این دوره در نسخه‌ی عمومی در دسترس نیست.`
+      : `دوره‌ی «${t.name}» جزو بخش اشتراکی است. بخش رایگان: مرحله‌ی «آماده‌سازی» و نیمه‌ی اول دوره‌ی HTML.`}</p>
+    ${price}
+    <div class="pw-actions">${btn}<button class="btn" data-do="openFree()">رفتن به بخش رایگان</button>${half && current.lesson>0?'<button class="btn" data-do="prevLesson()">درس قبل</button>':""}</div>
+    
+  </div>`;
+}
+function openFree(){ goApp('stage0'); }
+const _render0 = render;
+render = function(){
+  if(current.topic && current.view!=='home'){
+    const t=_topic(current.topic);
+    if(t && isViewLocked(t)){ renderTopicNav(); document.getElementById('content').innerHTML = paywallCard(t); _decorate(); return; }
+  }
+  _render0();
+  if(current.topic && current.view==='home' && !_subActive){
+    const t=_topic(current.topic), a=topicAccess(t);
+    if(a!=='free'){
+      const el=document.querySelector('#content .card'); 
+      if(el) el.insertAdjacentHTML('afterbegin', `<div class="pw-note">${a==='half'?'⭐ نیمه‌ی اول این دوره رایگان است؛ ادامه با اشتراک.':'⭐ این دوره اشتراکی است.'}</div>`);
+    }
+  }
+  _decorate();
+};
+function _decorate(){
+  if(_subActive) return;
+  const tag = a => a==='free'?'<span class="ktag ktag-free">رایگان</span>':a==='half'?'<span class="ktag ktag-half">نیمه‌رایگان</span>':'<span class="ktag ktag-paid">اشتراکی</span>';
+  document.querySelectorAll('.home-card').forEach(b=>{
+    const m=(b.getAttribute('data-do')||'').match(/selectTopic\('([^']+)'\)/); if(!m) return;
+    const t=_topic(m[1]); if(t && !b.querySelector('.ktag')) b.insertAdjacentHTML('afterbegin', tag(topicAccess(t)));
+  });
+  document.querySelectorAll('#topicNav .pill').forEach(b=>{
+    const m=(b.getAttribute('data-do')||'').match(/selectTopic\('([^']+)'\)/); if(!m) return;
+    const t=_topic(m[1]); if(t && topicAccess(t)!=='free' && !b.querySelector('.star')) b.insertAdjacentHTML('beforeend','<span class="star">⭐</span>');
+  });
+}
+
+const CATS = [
+ {id:'start',name:'شروع',icon:'🧭',ids:['stage0','uiux','git']},
+ {id:'front',name:'فرانت‌اند',icon:'🎨',ids:['html','css','js','typescript','react','threejs','seo']},
+ {id:'back',name:'بک‌اند و دیتابیس',icon:'🧱',ids:['node','pybackend','backend-concepts','database','security','payment']},
+ {id:'py',name:'پایتون و هوش مصنوعی',icon:'🧠',ids:['pyzero','python','datascience','ai']},
+ {id:'sys',name:'زبان‌های برنامه‌نویسی',icon:'⚙️',ids:['c','cpp','csharp','java']},
+ {id:'infra',name:'شبکه، IT و سخت‌افزار',icon:'🖧',ids:['network','it','hardware']},
+ {id:'more',name:'موبایل، وردپرس و پروژه',icon:'🚀',ids:['mobile','wordpress','projects']}
+];
+const _T = id => TOPICS.find(t=>t.id===id);
+const _n = n => String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const _lessons = t => t.levels.reduce((s,l)=>s+l.lessons.length,0);
+const _accTag = t => { if(_subActive) return '<span class="ktag ktag-free">فعال</span>'; const a=topicAccess(t); return a==='free'?'<span class="ktag ktag-free">رایگان</span>':a==='half'?'<span class="ktag ktag-half">نیمه‌رایگان</span>':'<span class="ktag ktag-paid">اشتراکی</span>'; };
+
+/* ---- تم ---- */
+function toggleTheme(){ const r=document.documentElement; const n=r.getAttribute('data-theme')==='light'?'dark':'light'; r.setAttribute('data-theme',n); try{localStorage.setItem('kd_theme',n);}catch(e){} _themeIcon(); }
+function _themeIcon(){ const b=document.getElementById('themeBtn'); if(b) b.textContent=document.documentElement.getAttribute('data-theme')==='light'?'🌙':'☀️'; }
+
+/* ---- مسیریابی ---- */
+function goPage(p){ location.hash = p?('#/'+p):'#/'; route(); }
+function goApp(topicId){ location.hash='#/app'; route(); if(topicId){ selectTopic(topicId); } window.scrollTo(0,0); }
+function route(){
+  const h=(location.hash||'#/').replace(/^#\/?/,'').split('?')[0];
+  if(!ready) return;
+  const isApp = h==='app'; const site=document.getElementById('site'), app=document.getElementById('appShell');
+  site.style.display=isApp?'none':'block'; app.style.display=isApp?'block':'none';
+  document.getElementById('overallBox').style.display=isApp?'flex':'none';
+  document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(isApp?'__':h)));
+  if(isApp){ if(Object.keys(progress||{}).length) render(); }
+
+  else { const fn=({__proto__:null,'':pageHome,courses:pageCourses,pricing:pagePricing,about:pageAbout})[h]||pageHome; site.innerHTML=fn()+footer(); if(h==='courses') filterCourses(); window.scrollTo(0,0); }
+}
+window.addEventListener('hashchange',route);
+
+function footer(){
+  return `<footer class="site-foot"><div class="wrap"><div class="f-brand"><div class="logo">کدستان<span class="dot">.</span></div><p>آکادمی فارسی برنامه‌نویسی و فناوری؛ از صفر تا تخصص، با تمرین، آزمون و گواهی.</p></div>
+  <div><b>صفحه‌ها</b><a href="#/">خانه</a><a href="#/courses">دوره‌ها</a><a href="#/pricing">اشتراک</a><a href="#/about">درباره ما</a></div>
+  <div><b>شروع سریع</b><a href="#/app" data-do="goApp('stage0')">مرحله‌ی آماده‌سازی (رایگان)</a><a href="#/app" data-do="goApp('html')">دوره‌ی HTML</a>${SUB.contactUrl?`<a href="${SUB.contactUrl}" target="_blank" rel="noopener">ارتباط با ما</a>`:''}</div></div>
+  <div class="copy">© کدستان — تمام حقوق محفوظ است.</div></footer>`;
+}
+
+/* ---- صفحه‌ی خانه ---- */
+function pageHome(){
+  const nT=TOPICS.length, nL=TOPICS.reduce((s,t)=>s+_lessons(t),0), nQ=TOPICS.reduce((s,t)=>s+t.levels.reduce((x,l)=>x+(l.quiz||[]).length,0),0);
+  const feats=[['⚡','اجرای کد در خود صفحه','HTML، JavaScript، Python و SQL را بدون نصب چیزی اجرا و تمرین کن.'],['🧩','مسیر مرحله‌به‌مرحله','هر دوره از سطح مقدماتی شروع می‌شود و تمرین‌های مرحله‌ای دارد.'],['🎯','چالش با Hint','راهنمایی مرحله‌ای بدون لو رفتن جواب؛ مغزت را درگیر نگه می‌دارد.'],['📝','آزمون و ارزیابی','آزمون پایان هر سطح و آزمون نهایی ۲۰ سؤالی برای هر دوره.'],['🏅','گواهی دوزبانه','با نمره‌ی ۷۵٪ به بالا، گواهی PDF فارسی/انگلیسی به نام خودت بگیر.'],['💾','ذخیره‌ی پیشرفت','هر درس که تمام کنی ثبت می‌شود و درصد پیشرفتت را می‌بینی.']];
+  const steps=[['۱','یاد بگیر','درس‌های کوتاه و کاربردی به فارسی'],['۲','تمرین کن','اجرای کد و چالش‌های مرحله‌ای'],['۳','آزمون بده','آزمون سطح و آزمون نهایی دوره'],['۴','گواهی بگیر','PDF تمرینی با نام و نمره‌ی تو']];
+  return `
+  <section class="hero2"><div class="wrap hero2-in">
+    <div class="hero2-txt">
+      <span class="eyebrow">آکادمی فارسی کدستان · نسخه‌ی رایگان</span>
+      <h1>یاد بگیر. <span class="grad">بساز.</span> گواهی بگیر.</h1>
+      <p>با ۲۰ درس آماده‌سازی و ۲۷ درس HTML شروع کن. کد بنویس، نتیجه را همین‌جا ببین و در آزمون آماده‌سازی شرکت کن. پیشرفتت در همین مرورگر ذخیره می‌شود.</p>
+      <div class="hero2-cta"><a class="kbtn kbtn-p" href="#/app" data-do="goApp('stage0')">شروع رایگان ▶</a><a class="kbtn" href="#/courses">مشاهده‌ی دوره‌ها</a></div>
+      <div class="stats"><div><b>${_n(nT)}</b><span>دوره در فهرست</span></div><div><b>${_n(nL)}+</b><span>درس در فهرست</span></div><div><b>۴۷</b><span>درس رایگان</span></div></div>
+    </div>
+    <div class="hero2-vis"><div class="codecard"><div class="cc-bar"><i></i><i></i><i></i><span>index.html</span></div>
+<pre dir="ltr">&lt;h1&gt;سلام کدستان 👋&lt;/h1&gt;
+&lt;script&gt;
+  const skill = "ماهر";
+  console.log(\`من هر روز \${skill}‌تر می‌شوم\`);
+&lt;/script&gt;</pre></div>
+      <div class="floatcard fc1">🏅 گواهی پایان دوره</div><div class="floatcard fc2">✅ آزمون ۲۰ سؤالی</div></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><div class="sec-h"><h2>چرا کدستان؟</h2><p>هر چیزی که برای یادگیری جدی لازم داری، یک‌جا.</p></div>
+    <div class="grid3">${feats.map(f=>`<div class="fcard"><div class="fi">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('')}</div></div></section>
+
+  <section class="sec alt"><div class="wrap"><div class="sec-h"><h2>مسیر تو در چهار قدم</h2></div>
+    <div class="steps">${steps.map(s=>`<div class="step"><span class="sn">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div></div></section>
+
+  <section class="sec"><div class="wrap"><div class="sec-h"><h2>دسته‌بندی دوره‌ها</h2><p>از اینجا انتخاب کن که از کجا شروع کنی.</p></div>
+    <div class="grid3">${CATS.map(c=>{ const ts=c.ids.map(_T).filter(Boolean); return `<a class="ccard" href="#/courses" data-do="category('${c.id}')"><span class="ci">${c.icon}</span><h3>${c.name}</h3><p>${_n(ts.length)} دوره · ${_n(ts.reduce((s,t)=>s+_lessons(t),0))} درس</p><small>${ts.slice(0,3).map(t=>t.name).join(' · ')}</small></a>`; }).join('')}</div></div></section>
+
+  <section class="sec alt"><div class="wrap cert-sec">
+    <div><span class="eyebrow">🏅 گواهی پایان دوره</span><h2>آزمون نهایی بده، گواهی بگیر</h2>
+      <p>در پایان هر دوره، یک آزمون ۲۰ سؤالی انتظارت را می‌کشد. با نمره‌ی <b>۷۵٪ یا بیشتر</b> قبول می‌شوی و می‌توانی با وارد کردن نام و نام خانوادگی‌ات، گواهی PDF دوزبانه (فارسی و انگلیسی) دریافت کنی که تأیید می‌کند دوره را با موفقیت به پایان رسانده‌ای.</p>
+      <a class="kbtn kbtn-p" href="#/courses">انتخاب دوره</a></div>
+    <div class="cert-mini"><div class="cm-b"><div class="cm-t">گواهی پایان دوره</div><div class="cm-s">CERTIFICATE OF COMPLETION</div><div class="cm-n">نام و نام خانوادگی</div><div class="cm-l"></div><div class="cm-e">Full Name</div><div class="cm-f"><span>از طرف کدستان</span><i>★</i><span>Kodestan</span></div></div></div></div></section>
+
+  <section class="sec"><div class="wrap"><div class="sec-h"><h2>رایگان شروع کن</h2><p>مرحله‌ی «آماده‌سازی» و نیمه‌ی اول دوره‌ی HTML کاملاً رایگان است. بقیه با اشتراک.</p></div>
+    <div class="cta-box"><a class="kbtn kbtn-p" href="#/app" data-do="goApp('stage0')">شروع بخش رایگان</a><a class="kbtn" href="#/app" data-do="goApp('html')">شروع HTML</a></div></div></section>`;
+}
+
+/* ---- دوره‌ها ---- */
+function pageCourses(){
+  return `<section class="page-h"><div class="wrap"><h1>دوره‌ها</h1><p>فهرست کامل دوره‌ها را ببین. آماده‌سازی و ۲۷ درس اول HTML در این نسخه باز هستند.</p>
+    <div class="searchbar"><input id="cq" placeholder="جستجوی دوره…" ></div>
+    <div class="chips" id="catChips"><button class="chip on" data-c="all" data-do="setCat('all')">همه</button>${CATS.map(c=>`<button class="chip" data-c="${c.id}" data-do="setCat('${c.id}')">${c.icon} ${c.name}</button>`).join('')}</div></div></section>
+    <section class="sec"><div class="wrap"><div class="grid3" id="courseGrid"></div><p id="noRes" class="muted-s" style="display:none;text-align:center">موردی پیدا نشد.</p></div></section>`;
+}
+function setCat(c){ window._cat=c; filterCourses(); }
+function filterCourses(){
+  const q=((document.getElementById('cq')||{}).value||'').trim(), cat=window._cat||'all';
+  document.querySelectorAll('#catChips .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+  const ids=cat==='all'?TOPICS.map(t=>t.id):(CATS.find(c=>c.id===cat)||{ids:[]}).ids;
+  const list=ids.map(_T).filter(t=>t&&(!q||(t.name+' '+(t.desc||'')).includes(q)));
+  document.getElementById('courseGrid').innerHTML=list.map(t=>`<div class="course"><div class="cr-top"><span class="cr-i">${t.icon}</span>${_accTag(t)}</div><h3>${t.name}</h3><p>${t.desc||''}</p><div class="cr-meta">${_n(_lessons(t))} درس · ${_n(t.levels.length)} سطح · آزمون و گواهی</div><button class="kbtn kbtn-p sm" data-do="goApp('${t.id}')">${topicAccess(t)==="paid"?"معرفی دوره":"مشاهده و شروع"}</button></div>`).join('');
+  document.getElementById('noRes').style.display=list.length?'none':'block';
+}
+
+/* ---- اشتراک ---- */
+function pagePricing(){
+  const price='', btn='<p>ثبت‌نام و خرید اشتراک در نسخه‌ی عمومی فعال نیست.</p>';
+  return `<section class="page-h"><div class="wrap"><h1>اشتراک</h1><p>بخش آماده‌سازی و نیمی از HTML رایگان است؛ در این نسخه می‌توانی ۴۷ درس را بدون ثبت‌نام بخوانی.</p></div></section>
+  <section class="sec"><div class="wrap plans">
+    <div class="plan"><h3>رایگان</h3><div class="pl-price">۰</div><ul><li>مرحله‌ی «آماده‌سازی» کامل</li><li>نیمه‌ی اول دوره‌ی HTML</li><li>اجرای کد در صفحه</li><li>آزمون نهایی و گواهی مرحله‌ی آماده‌سازی</li></ul><a class="kbtn" href="#/app" data-do="goApp('stage0')">شروع رایگان</a></div>
+    <div class="plan hot"><span class="badge-hot">غیرفعال</span><h3>اشتراک کامل</h3>${price}<ul><li>دسترسی به همه‌ی ${_n(TOPICS.length)} دوره و همه‌ی درس‌ها</li><li>آزمون پایان سطح و آزمون نهایی ۲۰ سؤالی</li><li>گواهی PDF دوزبانه برای هر دوره</li><li>چالش‌ها، پروژه‌ها و راهنمایی مرحله‌ای</li><li>درس‌ها و دوره‌های جدید به‌صورت مداوم</li></ul>${btn}</div>
+  </div></section>
+  <section class="sec alt"><div class="wrap narrow"><div class="sec-h"><h2>سؤال‌های پرتکرار</h2></div>
+    ${[['اشتراک شامل چه چیزهایی است؟','دسترسی به همه‌ی دوره‌ها، آزمون‌ها، چالش‌ها، پروژه‌ها و گواهی‌های پایان دوره.'],['گواهی چطور گرفته می‌شود؟','در پایان هر دوره آزمون ۲۰ سؤالی بده. با نمره‌ی ۷۵٪ یا بیشتر قبول می‌شوی و با وارد کردن نامت گواهی PDF می‌گیری.'],['آیا پیشرفتم ذخیره می‌شود؟','بله، پیشرفت درس‌ها در مرورگرت ذخیره می‌شود.'],['برای تهیه‌ی اشتراک چه کنم؟','ثبت‌نام و خرید در این نسخه فعال نیست. برای مطالعه‌ی بخش رایگان به حساب کاربری نیاز نداری.']].map(f=>`<details class="faq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
+}
+
+/* ---- درباره ما ---- */
+function pageAbout(){
+  return `<section class="page-h"><div class="wrap"><h1>درباره‌ی کدستان</h1><p>آموزش برنامه‌نویسی و فناوری، فارسی، منظم و کاربردی.</p></div></section>
+  <section class="sec"><div class="wrap narrow about">
+    <h2>ما کی هستیم؟</h2><p>کدستان یک آکادمی آنلاین فارسی است که با هدف ساده‌کردن مسیر یادگیری برنامه‌نویسی و فناوری ساخته شده. باور داریم یادگیری باید گام‌به‌گام، تعاملی و قابل‌اندازه‌گیری باشد؛ نه مجموعه‌ای پراکنده از ویدیو و مقاله.</p>
+    <h2>برنامه چه کارهایی می‌کند؟</h2>
+    <ul class="ticks"><li>درس‌های توضیحی کوتاه با مثال، جدول و نمودار</li><li>اجرای کد در مرورگر (HTML، JavaScript، Python، SQL)</li><li>چالش با راهنمایی مرحله‌ای و بدون لو رفتن پاسخ</li><li>آزمون پایان هر سطح و آزمون نهایی ۲۰ سؤالی</li><li>گواهی PDF دوزبانه پس از قبولی (نمره‌ی ≥ ۷۵٪)</li><li>ذخیره‌ی خودکار پیشرفت و نمایش درصد کل</li><li>تم روشن و تیره</li></ul>
+    <h2>اصول ما</h2><div class="grid3"><div class="fcard"><div class="fi">🇮🇷</div><h3>فارسی</h3><p>همه‌چیز به زبان فارسی و راست‌به‌چپ.</p></div><div class="fcard"><div class="fi">🛠️</div><h3>عملی</h3><p>هر مفهوم با تمرین و مثال واقعی همراه است.</p></div><div class="fcard"><div class="fi">📈</div><h3>پیشرونده</h3><p>از صفر شروع می‌کنی و تا تخصص می‌روی.</p></div></div>
+    ${SUB.contactUrl?`<div class="cta-box"><a class="kbtn kbtn-p" href="${SUB.contactUrl}" target="_blank" rel="noopener">ارتباط با ما</a></div>`:''}
+  </div></section>`;
+}
+
+
+const doList={toggleTheme,goApp,goHome,goPage,openLevel,openLevelChallenge,openExam,openProject,openFree,
+ selectTopic,completeAndNext,prevLesson,goToQuiz,nextQ,answerQuiz,retakeQuiz,examFinish,examGo,
+ examPick,examToCert,startExam,makeCertificate,switchPgTab,revealHint,runPlayground,
+resetPlayground,resetPython,resetSql,setCat,render,category:c=>window._cat=c,
+ jumpExam:i=>{examState.i=i;render()}};
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-do]');
+ if(!button)return;
+ const m=/^(\w+)\((.*)\)$/.exec(button.dataset.do);
+ if(!m||!Object.hasOwn(doList,m[1]))return;
+ if(m[1]!=='category')e.preventDefault();
+ const args=m[2]?m[2].split(',').map(a=>a.startsWith("'")?a.slice(1,-1):Number(a)):[];
+ doList[m[1]](...args);
+});
+document.addEventListener('input',e=>{if(e.target.id==='cq')filterCourses()});
+
+function runPlayground(){
+ if(!el('pgHtml'))return;
+ const frame=el('pgFrame'), code=el('pgJs').value.replace(/<\/script/gi,'<\\/script');
+ frame.srcdoc='<!doctype html><html dir="auto"><head><meta charset="utf-8"><style>body{font-family:sans-serif;padding:14px}'+el('pgCss').value+'</style></head><body>'+el('pgHtml').value+'<script>'+code+'<\/script></body></html>';
+ el('pgStatus').textContent='پیش‌نمایش به‌روز شد';
+}
+loadProgress().then(()=>{ready=true;_themeIcon();route()});
+</script></body></html>
